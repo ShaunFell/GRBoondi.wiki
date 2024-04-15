@@ -5,5 +5,8 @@
  - [[License|License]]
 
 Getting Started
+ - [[Prerequisites|Prerequisites]]
  - [[Compiling Chombo|Compiling Chombo]]
  - [[Compiling GRBoondi|Compiling GRBoondi]]
+ - [[Parameter Files|Parameter Files]]
+ - [[Running Examples|RunningExamples]]

@@ -2,9 +2,9 @@
 ## What can it do?
 
 GRBoondi is a code tailored to the numerical evolution of generalized Proca theories on arbitrary fixed backgrounds. Given any background and some initial data, it will numerically compute the evolution of the generalized Proca field. Specifically, the code is used to numerically solve lagrangians of the form 
-$$
+$
 \mathfrak{L} = \frac{-1}{4} F^{\mu \nu}F_{\mu \nu} + \mathfrak{L}_H
-$$
+$
 where $\mathfrak{L}_H$ are higher order terms in the Proca lagrangian, for example coming from generalized Proca terms.
 
 GRBoondi relies heavily on the publicly available [GRChombo](https://github.com/GRTLCollaboration/GRChombo). Due to this reliance, GRBoondi takes full advantage of modern parallel computing techniques and hardware. It also leverages the adaptive mesh-refinement partial differential equation solver [Chombo](https://commons.lbl.gov/display/chombo/Chombo+-+Software+for+Adaptive+Solutions+of+Partial+Differential+Equations). Hence, the grid that GRBoondi solves the equations on is a fully adaptive mesh refinement (AMR) grid with block structured Berger-Rigoutsos grid generation which supports non-trivial "many-boxes-in-many-boxes" meshing hierarchies. This large collection of boxes is then split between the Message Passing Interface (MPI), allowing for extremely massive parallelism.

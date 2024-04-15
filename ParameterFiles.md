@@ -49,12 +49,12 @@ These parameters specify various filesystem-related flags that control where dat
 
 ## Tagging parameters
 
-    These are flags specific to the tagging criteria. For example, if you want to tag cells based on some other quantity ,e.g magnitude of a diagnostic variable, these flags sets the behavior of these criteria
+These are flags specific to the tagging criteria. For example, if you want to tag cells based on some other quantity ,e.g magnitude of a diagnostic variable, these flags sets the behavior of these criteria
 
 
 ## AMR parameters
 
-    These flags tell GRBoondi various things about the refinement hierarchy you want to build
+These flags tell GRBoondi various things about the refinement hierarchy you want to build
 
 - `max_level = `
     - What is the maximum number of AMR levels you want to setup

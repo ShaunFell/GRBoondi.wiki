@@ -1,6 +1,6 @@
-#Compiling Chombo
+# Compiling Chombo
 
-##Compilation flags
+## Compilation flags
 You should probably use [this](https://github.com/GRChombo/Chombo) Chombo version recommended by the GRChombo repo.
 
 You can build the Chombo package by running `make all` in the Chombo/lib folder. You will first need to create the `Make.defs.local` file in Chombo/lib/mk. This file will contain various compiler flags, including `include` and `library` paths. 

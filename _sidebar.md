@@ -3,3 +3,6 @@
 [[Home|Home]]
  - [[Capabilities|Capabilities]]
  - [[License|License]]
+
+Getting Started
+ - [[Compiling Chombo|Compiling Chombo]]

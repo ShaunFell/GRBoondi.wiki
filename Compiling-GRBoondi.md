@@ -1,0 +1,13 @@
+# Compiling GRBoondi
+
+Once you've compiled Chombo, youre ready to start tackling GRBoondi.
+
+Go ahead and fork the repo and git clone that repo locally.
+
+Export an environment variable named `CHOMBO_HOME` pointing to the Chombo/lib folder, `export CHOMBO_HOME=/path/to/Chombo/lib`. You can add this to your shell's source folder to automate it.
+
+Go to `GRBoondi/Examples/ProcaKerrBH` and execute `make all`. This should compile without any errors. If you are getting errors, check out the [Compilation FAQs](https://github.com/GRTLCollaboration/GRChombo/wiki/Compilation-FAQ) in the GRChombo wiki that should help you. If these don't help, then feel free to contact me directly.
+
+If you subsequently change compiler options, then run `make realclean` then rerun `make all`. You can also parallelize the make operation with the `-j` flag.
+
+That's it! You now have a simulation executable ready to be run!

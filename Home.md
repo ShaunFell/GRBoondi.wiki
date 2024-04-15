@@ -12,7 +12,7 @@ Here are some suggestions:
 
   - How do I compile the examples?
 
-  Please see the [Getting Started](CompilingGRBoondi) page for instructions on how to compile your first example. You will certainly need pretty good familiarity with the command line and various `make` tools
+  Please see the [Getting Started](Compiling GRBoondi) page for instructions on how to compile your first example. You will certainly need pretty good familiarity with the command line and various `make` tools
 
    - I found a bug!! Where should I put it?
 

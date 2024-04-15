@@ -1,2 +1,2 @@
 GRBoondi 2024
-Contact person: shaundbfell@gmail.com
+Contact person: shaundbfell (at) gmail.com

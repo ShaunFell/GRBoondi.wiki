@@ -1,5 +1,3 @@
-# Home
-
 ## Welcome to the GRBoondi Wiki pages!
 
 The following set of documentation will aid in the familiarity of GRBoondi and will help you get started writing your own simulations!

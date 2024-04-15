@@ -69,11 +69,11 @@ These flags tell GRBoondi various things about the refinement hierarchy you want
 
 ## Initial data
 
-    These are parameters used for setting up the initial data, such as black hole mass, Proca mass, initial amplitude, etc.
+These are parameters used for setting up the initial data, such as black hole mass, Proca mass, initial amplitude, etc.
 
 ## Grid parameters
 
-    These are parameters to tell GRBoondi about the sort of grid you wish to construct.
+These are parameters to tell GRBoondi about the sort of grid you wish to construct.
 
 - `N_full = ` or `N1`, `N2`, `N3`
     - `N_full` is the number of cells on the coarsest level in each dimension. This will need to be a multiple of the `block_factor` (see below)

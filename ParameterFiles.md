@@ -2,9 +2,9 @@
 
 Parameter files contain the user-defined parameters important for a simulation. Parameter files are broadly broken up into 9 pieces:
 
- ## File system
+## File system
 
-    These parameters specify various filesystem-related flags that control where data should go and how often files should be created.
+These parameters specify various filesystem-related flags that control where data should go and how often files should be created.
 
 - `verbosity = <0-infinity>`
     - This controls the amount of information printed into the output files. 0 is the bare minimum where only the timestepping information will be printed. numbers higher than 5 print a huge amount of information useful for debugging, such as information related to the adaptive grid. 

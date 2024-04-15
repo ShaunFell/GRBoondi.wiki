@@ -6,3 +6,4 @@
 
 Getting Started
  - [[Compiling Chombo|Compiling Chombo]]
+ - [[Compiling GRBoondi|Compiling GRBoondi]]

@@ -35,7 +35,7 @@ These parameters specify various filesystem-related flags that control where dat
 - `integrals_filename`
     - this is the filename of the file that stores the results of integrals
 
-- 'maxs_filename' and 'mins_filename'
+- `maxs_filename` and `mins_filename`
     - These are the filenames of the file that store the maximum and minimum values of variables on the grid
 
 - `print_progress_only_to_rank_0`
@@ -190,7 +190,7 @@ These are parameters that control various aspects about the extraction and integ
     - This flag tells GRBoondi if it should activate the spherical surface extraction, i.e. calculate fluxes across a black hole horizon or outside the computational domain
 - `activate_integration`
     - This flag tells GRBoondi if it should activate the integration routine, where it integrates quantities across the entire computational domain
-- 'activate_minmax'
+- `activate_minmax`
     - This flag tells GRBoondi if it should activate the minmax extraction routine, where it determines the minimum and maximum values of 
 variables on the grid.
 - `num_extraction_radii`
@@ -215,9 +215,9 @@ variables on the grid.
 - `num_integration_vars`
     - This is the number of variables that will be integrated 
     - Should be equal to the length of `integration-vars`
-- 'maximum_vars' and 'minimum_vars'
+- `maximum_vars` and `minimum_vars`
     - These are the variables whose minimum and maximum values will be extracted
-- 'num_minimum_vars' and 'num_maximum_vars'
+- `num_minimum_vars` and `num_maximum_vars`
     - These are the number of variables whose min and max will be computed
     - Should be equal to the length of 'minimum_vars' and 'maximum_vars', respectively. 
 - `write_extraction`

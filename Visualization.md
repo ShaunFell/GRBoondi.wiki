@@ -8,7 +8,7 @@ Visit isn't a difficult piece of software to use, and due to its large versatili
 
 ## PostProcessing
 
-Currently, there exists two plotting routines for data visualization, both leveraging Visit's extensive function list. 
+Currently, there exists three plotting routines for data visualization, the first two leveraging Visit's extensive function list and the last using pythons Matplotlib
 
 ### 2D Slices
 
@@ -131,4 +131,4 @@ The parallelization-specific parameters are under the header `[EngineConfig]`, w
 
 ### Line Plots
 
-GRBoondi also has a very simple data plotter, using pythons Matplotlib
+The third plotting routine featured in GRBoondi is a very simple lineout plotter called `IntegralsPlot.py`. It'll take the integral files output from GRBoondi and generate a line plot overtime. This is very useful for quickly visualizing the various integral over time, including flux integrals.

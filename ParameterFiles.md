@@ -219,7 +219,7 @@ variables on the grid.
     - These are the variables whose minimum and maximum values will be extracted
 - `num_minimum_vars` and `num_maximum_vars`
     - These are the number of variables whose min and max will be computed
-    - Should be equal to the length of 'minimum_vars' and 'maximum_vars', respectively. 
+    - Should be equal to the length of `minimum_vars` and `maximum_vars`, respectively. 
 - `write_extraction`
     - This is a flag telling GRBoondi whether it should write out the extraction data to a file.
     - The extraction data will consist of the extraction radius, the angular coordinate, and the value of the variable at that point

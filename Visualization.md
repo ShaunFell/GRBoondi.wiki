@@ -128,3 +128,7 @@ The parallelization-specific parameters are under the header `[EngineConfig]`, w
 - `use_gpus` and `ngpus_per_node`
     - A flag to tell visit to use GPUs that are present on the compute node
     - Specify the number of gpus per node. Default is 1
+
+### Line Plots
+
+GRBoondi also has a very simple data plotter, using pythons Matplotlib

@@ -36,7 +36,7 @@ These parameters specify various filesystem-related flags that control where dat
     - this is the filename of the file that stores the results of integrals
 
 - `maxs_filename` and `mins_filename`
-    - These are the filenames of the file that store the maximum and minimum values of variables on the grid
+    - These are the filenames of the files that store the maximum and minimum values of variables on the grid
 
 - `print_progress_only_to_rank_0`
     - This is a flag that tells GRBoondi to only print the timestepping progress to the 0th MPI rank. 

@@ -12,6 +12,12 @@ Here are some suggestions:
 
   Please see the [[Compiling GRBoondi|Compiling GRBoondi]] page for instructions on how to compile your first example. You will certainly need pretty good familiarity with the command line and various `make` tools
 
+  - Where do I begin?
+
+ 
+
+
+
    - I found a bug!! Where should I put it?
 
    If you found a bug in the code, please feel free to submit an issue! Please provide as much detail as you can about the specific bug. Additionally, you can always send me an email.

@@ -4,7 +4,7 @@
  - [[Capabilities|Capabilities]]
  - [[License|License]]
 
-Getting Started
+[[Getting Started|Getting Started]]
  - [[Prerequisites|Prerequisites]]
  - [[Compiling Chombo|Compiling Chombo]]
  - [[Compiling GRBoondi|Compiling GRBoondi]]

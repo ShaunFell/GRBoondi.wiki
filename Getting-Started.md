@@ -8,4 +8,4 @@ You can verify everything works as intended by running `make test` in the GRBoon
 
 You can also run the builtin simulations examples in GRBoondi. Change into any one of the examples in the `Examples` folders and executabe `make all` or `make all -j N` where N is an integer corresponding to how many cores you want `make` to use. This generates an executable for the simulation, which you can then execute using a parameter file. See [[Running Examples|Running Examples]] and [[Parameter Files|Parameter Files]] for more details.
 
-Finally, you can visual the data using GRBoondi's builtin visualization tools, such as the prebuilt python scripts or `visit` scripts. See [[Visualization|Visualizationi]] for more details.
+Finally, you can visual the data using GRBoondi's builtin visualization tools, such as the prebuilt python scripts or `visit` scripts. See [[Visualization|Visualization]] for more details.

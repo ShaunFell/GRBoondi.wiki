@@ -14,3 +14,4 @@
 
 [[Contributions|Contributions]]
  - [[Creating a pull request|Creating a pull request]]
+ - [[Adding Documentation|Adding Documentation]]

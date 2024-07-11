@@ -8,6 +8,6 @@
  - [[Prerequisites|Prerequisites]]
  - [[Compiling Chombo|Compiling Chombo]]
  - [[Compiling GRBoondi|Compiling GRBoondi]]
- - [[Parameter Files|ParameterFiles]]
- - [[Running Examples|RunningExamples]]
+ - [[Parameter Files|Parameter Files]]
+ - [[Running Examples|Running Examples]]
  - [[Visualization|Visualization]]

@@ -13,5 +13,6 @@
  - [[Visualization|Visualization]]
 
 [[Contributions|Contributions]]
+ - [[Making a contribution|Making a contribution]]
  - [[Creating a pull request|Creating a pull request]]
  - [[Adding Documentation|Adding Documentation]]

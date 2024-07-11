@@ -4,3 +4,5 @@ If you have worked on a feature and would like to make a contribution to GRBoond
 
 If you have suggestions for adding documentation, please see [[Adding documentation|Adding documentation]].
 
+If you're ready to make contributions to the code, please see [[Creating a pull request|Creating a pull request]].
+

@@ -1,0 +1,5 @@
+Due to the time constraints of the contributors to GRBoondi, you must follow the proper channels and procedures to submit code update requests.
+* always develop in your own fork of the code and try to follow the [coding conventions](https://github.com/GRTLCollaboration/GRChombo/wiki/Coding-conventions).
+* Contact the developers (email at the bottom of the page) to discuss further steps to your additions.
+* You should always test your code 1) doesn't break GRBoondi by successfully running the builtin tests and 2) writing tests procedures that precisely test your new additions.
+* Once we both verify your additions agree with GRBoondi and you've followed the correct testing procedures, you can then submit a pull request to enter your code into the main version of GRBoondi. See [[Creating a pull request|Creating a pull request]] for details on contributing to GRBoondi.

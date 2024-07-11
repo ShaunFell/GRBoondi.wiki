@@ -4,4 +4,4 @@ This wiki is meant to elucidate all the workings of GRBoondi. If you find someth
 
 ## Adding comments to the code
 
-If you find documentation **within the code itself**, please open a [[pull request|Pull requests]] with your changes.
+If you find documentation **within the code itself**, please open a [[pull request|Creating a pull requests]] with your changes.

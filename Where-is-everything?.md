@@ -12,3 +12,7 @@ The source code for GRBoondi is located in the [Source directory](https://github
 ## Post-Processing
 
 Post-processing utilities, like plotting programs, are located in the [PostProcessing](https://github.com/ShaunFell/GRBoondi/tree/main/PostProcessing) directory. These include the python programs to generate [2D](https://github.com/ShaunFell/GRBoondi/blob/main/PostProcessing/2DPlot.py), [3D](https://github.com/ShaunFell/GRBoondi/blob/main/PostProcessing/3DPlot.py), and [line](https://github.com/ShaunFell/GRBoondi/blob/main/PostProcessing/IntegralsPlot.py) plots.
+
+## Examples
+
+These include all [pre-built examples](https://github.com/ShaunFell/GRBoondi/tree/main/Examples) shipped with GRBoondi. These demonstrate all the capabilities of GRBoondi and help users build their own simulations.

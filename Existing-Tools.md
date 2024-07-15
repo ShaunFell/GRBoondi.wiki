@@ -30,3 +30,16 @@ etc. The class is called `DataContainer` and is templated over a data type for t
  * grab all coordinates using the `get_coords()` method.
  * get all data using the `get_data()` method.
  * get a column of the coordinate data using `get_column(int n)` or `get_columns(int min_inx, int max_inx)`.
+
+
+# Data Manipulation
+
+There are various tools to manipulate data, such as nearest neighbor finding and linear interpolation.
+
+### Nearest Neighbors
+
+Given a set of N-dimensional vectors and a query N-dimensional vector, this algorithm finds the n nearest neighbors. Simply call the function using 
+
+```
+DataManipulation::find_nearest_neighbors(std::vector<std::vector<data_t>> a_matrix_data,std::vector<data_t> a_query_point, int a_n_neighbors)
+```

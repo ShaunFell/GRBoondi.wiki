@@ -69,5 +69,14 @@ GRBoondi also offers utilities to read and import data from files which are in t
 | val1 | val2 | val3 | ... |
 | val1 | val2 | val3 | ... |
 
-etc. In other words, a simple N x M matrix of data, which gets read in line by line.
+etc. In other words, a simple N x M matrix of data, which gets read in line by line. You can use the reader by initializing the class using
+
+```
+SimpleDataReader reader{filename};
+```
+where `filename` is the name of the file to be read in. You can access all the data by using the `get_data()` method, which returns a `DataContainer` object. A simple metamethod is the `transpose` method, which simply transposes all the data and returns a vector of vectors. 
+
+# Examples
+
+See Examples/ProcaKerrdeSitter for an example of using these utilities.
 

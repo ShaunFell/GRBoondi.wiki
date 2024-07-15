@@ -17,6 +17,18 @@ cd Tests/DefaultBackground_test/
 
 Then run 
 
-`make all`
+```
+make all
+```
 
-to compile the test. This will produce an executable whose name varies depending on the [Chombo setup](https://github.com/ShaunFell/GRBoondi/wiki/Compiling-Chombo)
+to compile the test. This will produce an executable whose name varies depending on the [Chombo setup](https://github.com/ShaunFell/GRBoondi/wiki/Compiling-Chombo). With the Intel libraries and compiling using the Intel compiler `icpc`, you will get a file called something similar to `Main_Tests3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.ex`. Simply execute this file to run the test
+
+```
+./Main_Tests3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.ex
+```
+
+If you wish to allocate more threads to the test, export the environment variable `OMP_NUM_THREADS`, such as `export OMP_NUM_THREADS=40`. Check your CPU's architecture to determine how many cores/threads you are able to use. Once you export this variable, simply re-run the test as above.
+
+### Background Class Tests
+
+The four background tests will produce a number that determines the convergence of the class. This verifies the analytic expressions for the metric variable derivatives converge to the numerically computed ones. For a theoretical understanding of convergence testing, see section 9.11 of Alcubierre's numerical relativity [book](https://doi.org/10.1093/acprof:oso/9780199205677.001.0001).

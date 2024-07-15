@@ -21,9 +21,12 @@ The second is a simple scalar data container. It stores data in the following fo
 
 | coordinate | scalar data |
 | --- | --- |
-| {x1, x2, x3,...} | | val| 
+| {x1, x2, x3,...} | val | 
 | {y1, y2, y3,...} | val |
 
 etc. The class is called `DataContainer` and is templated over a data type for the scalar data and coordinates. You can
 
- * 
+ * add a data point using the `add_data(std::vector<data_type> coord, data_type data_point)` method.
+ * grab all coordinates using the `get_coords()` method.
+ * get all data using the `get_data()` method.
+ * get a column of the coordinate data using `get_column(int n)` or `get_columns(int min_inx, int max_inx)`.

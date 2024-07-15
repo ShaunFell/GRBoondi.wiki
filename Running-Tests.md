@@ -10,4 +10,5 @@ The following assumes the user has the ability to execute all tests.
 Running all tests is a simple matter. Simply run `make run test` to compile and execute all tests in the `Tests/` subdirectory. This can take some time since this tells `make` to execute everything in serial. If you wish to speed up this step, execute `make run test -j <N>` where <N> is an integer tell `make` how many cores it can use, parallelizing everything. 
 
 If something goes wrong with this command, you can `cd` into the test folder and execute the test manually. For example, to run the DefaultBackground test, from the root directory, `cd` into the tests directory by executing 
-```cd Tests/DefaultBackground_test/```
+
+`cd Tests/DefaultBackground_test/`

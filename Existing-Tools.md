@@ -9,4 +9,6 @@ GRBoondi offers two types of data managers. The first is a time series container
 | t1 | {x1,x2,x3,x4,...} |
 | t2 | {x1,x2,x3,x4,...} |
 
-etc. The class is called `TimeDataContainer` and is templated over a data type for the data vectors. You can add a data point by calling the `update(double time, std::vector<data_type> data_point)` method.
+etc. The class is called `TimeDataContainer` and is templated over a data type for the data vectors. 
+
+ * You can add a data point by calling the `update(double time, std::vector<data_type> data_point)` method.

@@ -78,5 +78,5 @@ where `filename` is the name of the file to be read in. You can access all the d
 
 # Examples
 
-See the [Kerr-de Sitter](https://github.com/ShaunFell/GRBoondi/tree/ea22bcd57f7b19942411718f1539e50c8ea19cd0/Examples/ProcaKerrdeSitter) example for usage of these utilities.
+See the [Kerr-de Sitter](https://github.com/ShaunFell/GRBoondi/tree/ea22bcd57f7b19942411718f1539e50c8ea19cd0/Examples/ProcaKerrdeSitter) example for usage of these utilities, specifically the `SimulationParameters.hpp` file.
 

@@ -59,5 +59,10 @@ DataManipulation::lin_interp_2d(std::vector<data_t> P1, std::vector<data_t> P2,
 where `data_t` is the template datatype. The return value is a `data_t` datatype.
 
 
-# File reader
+# File Reading
+
+GRBoondi also offers utilities to read and import data from files which are in the format
+
+| col1 | col2 | col3 | ... |
+| ---- | ---- | ---- | ... |
 

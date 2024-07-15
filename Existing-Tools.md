@@ -43,3 +43,21 @@ Given a set of N-dimensional vectors and a query N-dimensional vector, this algo
 ```
 DataManipulation::find_nearest_neighbors(std::vector<std::vector<data_t>> a_matrix_data,std::vector<data_t> a_query_point, int a_n_neighbors)
 ```
+
+where `data_t` is a template datatype. This returns value is a `std::pair<std::vector<data_t>, std::vector<std::vector<data_t>>>` type. The first position is the indicies of the nearest neighbors and the second is a vector of the nearest neighbors themselves. 
+
+
+### Linear 2D interpolation
+
+This function linearly interpolates scalars defined on a 2-dimensional plane. You can call the function using
+
+```
+DataManipulation::lin_interp_2d(std::vector<data_t> P1, std::vector<data_t> P2,
+                     std::vector<data_t> P3, std::vector<data_t> query_point)
+```
+
+where `data_t` is the template datatype. The return value is a `data_t` datatype.
+
+
+# File reader
+

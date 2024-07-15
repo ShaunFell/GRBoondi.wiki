@@ -8,4 +8,5 @@ GRBoondi offers two types of data managers. The first is a time series container
 | --- | --- |
 | t1 | {x1,x2,x3,x4,...} |
 | t2 | {x1,x2,x3,x4,...} |
+
 etc.

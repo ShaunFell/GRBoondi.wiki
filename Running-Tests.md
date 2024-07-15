@@ -12,3 +12,9 @@ Running all tests is a simple matter. Simply run `make run test` to compile and 
 If something goes wrong with this command, you can `cd` into the test folder and execute the test manually. For example, to run the DefaultBackground test, from the root directory, `cd` into the tests directory by executing 
 
 `cd Tests/DefaultBackground_test/`
+
+Then run 
+
+`make all`
+
+to compile the test. This will produce an executable whose name varies depending on the [Chombo setup](https://github.com/ShaunFell/GRBoondi/wiki/Compiling-Chombo)

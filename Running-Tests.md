@@ -37,3 +37,6 @@ Here are benchmark values from these four tests:
 | Test | Convergence |
 | ---- | ----------- |
 | BoostedBH | 12.7084 |
+| DefaultBackground | 16 |
+| KerrdeSitter | 14.3488 |
+| KerrSchild | 15.5201 | 

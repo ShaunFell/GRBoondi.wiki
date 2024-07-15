@@ -31,4 +31,9 @@ If you wish to allocate more threads to the test, export the environment variabl
 
 ### Background Class Tests
 
-The four background tests will produce a number that determines the convergence of the class. This verifies the analytic expressions for the metric variable derivatives converge to the numerically computed ones. For a theoretical understanding of convergence testing, see section 9.11 of Alcubierre's numerical relativity [book](https://doi.org/10.1093/acprof:oso/9780199205677.001.0001).
+The four background tests will produce a number that determines the convergence of the class. This verifies the analytic expressions for the metric variable derivatives converge to the numerically computed ones. For a theoretical understanding of convergence testing, see section 9.11 of Alcubierre's numerical relativity [book](https://doi.org/10.1093/acprof:oso/9780199205677.001.0001). For fourth-order accurate stencils, the number should be close to around 16. 
+
+Here are benchmark values from these four tests:
+| Test | Convergence |
+| ---- | ----------- |
+| BoostedBH | 12.7084 |

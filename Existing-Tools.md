@@ -20,6 +20,7 @@ etc. The class is called `TimeDataContainer` and is templated over a data type f
 The second is a simple scalar data container. It stores data in the following format
 
 | coordinate | scalar data |
+| --- | --- |
 | {x1, x2, x3,...} | | val| 
 | {y1, y2, y3,...} | val |
 

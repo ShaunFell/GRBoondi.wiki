@@ -1,0 +1,3 @@
+The working directory for building your simulation should be within the GRBoondi directory itself. This is why you should always fork a copy of GRBoondi for yourself. It's best practice to create a new directory within the `Examples` directory, that way all simulations are kept within one place.
+
+You should have environment variables set for `CHOMBO_HOME` and `GRCHOMBO_SOURCE` directories. Notice however that there is no `GRBOONDI_SOURCE` variable. This is why you should always create your simulations within the GRBoondi root directory.

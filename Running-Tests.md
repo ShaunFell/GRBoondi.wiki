@@ -40,3 +40,11 @@ Here are benchmark values from these four tests:
 | DefaultBackground | 16 |
 | KerrdeSitter | 14.3488 |
 | KerrSchild | 15.5201 | 
+
+### Function Tests
+
+The remaining two tests verify GRBoondi works as it is intended to. 
+
+`L2_test` verifies that GRBoondi incorporates the evolution equation modifications correctly. It does this by comparing the numerical values of the evolution equations computed using GRBoondi itself against evolution equations computed entirely within a single class. Executing this class should simply produce a `PASS` or `FAILED` flag.
+
+The `SimpleDataReader_test` verifies GRBoondi's ability to read in data and interpolate values over that data, using a simple linear interpolator. Executing this test should produce two `PASSED` flags. 

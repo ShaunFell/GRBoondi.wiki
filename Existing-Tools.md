@@ -65,7 +65,9 @@ GRBoondi also offers utilities to read and import data from files which are in t
 
 | col1 | col2 | col3 | ... |
 | ---- | ---- | ---- | --- |
-| val1 | val2 | val3 | --- |
-| val1 | val2 | val3 | --- |
-| val1 | val2 | val3 | --- |
+| val1 | val2 | val3 | ... |
+| val1 | val2 | val3 | ... |
+| val1 | val2 | val3 | ... |
+
+etc. In other words, a simple N x M matrix of data, which gets read in line by line.
 

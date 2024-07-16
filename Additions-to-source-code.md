@@ -72,7 +72,7 @@ current_cell.store_vars(Asquared, c_Asquared);
 ```
 where `c_Asquared` is defined in the [DiagnosticVariables](https://github.com/ShaunFell/GRBoondi/blob/main/Source/Diagnostics/DiagnosticVariables.hpp) file. 
 
-### Compute the Diagnostic
+### Computing the Diagnostic
 
 The diagnostic variable is then computed in the level class. In this case, we want to compute the Proca norm right before we generate the plot files, so we [compute the variable](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaFieldLevel.impl.hpp#L42) in the `prePlotLevel` method. 
 ```

@@ -92,3 +92,14 @@ This is the general procedure for defining new diagnostic variables and their co
  * Each class must contain a `compute` method with precisely the above signature.
  * The computations should be stored correctly on the grid.
  * The correct states must be passed to the `BoxLoops:loop` method.
+
+
+# The Proca Field Class
+
+# The Proca Field Level Class
+
+# Initial Conditions
+
+# Simulation Parameters
+
+# The Main File

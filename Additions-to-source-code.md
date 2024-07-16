@@ -65,3 +65,30 @@ FOR2(i, j)
 };
 ```
 We first define a scalar whose datatype is the templated datatype (which could be a double or a SIMD object). We then compute each term of the Proca norm. The `FOR2` is a preprocessor definition which stands for `for (int i{0}; i<3; i++){ for (int j{0}; j<3; j++){` and automatically takes the spatial dimension in to account. There are also [preprocessor definitions](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/utils/DimensionDefinitions.hpp) for `FOR1`, `FOR3`, `FOR4`, and `FOR5`.
+
+The very last step is to save the computation back to the grid
+```
+current_cell.store_vars(Asquared, c_Asquared);
+```
+where `c_Asquared` is defined in the [DiagnosticVariables](https://github.com/ShaunFell/GRBoondi/blob/main/Source/Diagnostics/DiagnosticVariables.hpp) file. 
+
+### Compute the Diagnostic
+
+The diagnostic variable is then computed in the level class. In this case, we want to compute the Proca norm right before we generate the plot files, so we [compute the variable](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaFieldLevel.impl.hpp#L42) in the `prePlotLevel` method. 
+```
+ProcaSquared<background_t> Asquared(m_dx, m_p.center, background_init);
+```
+Here, the `ProcaSquared` class is templated over the background class. 
+
+The actual computation is handled by the `BoxLoops` class, which contains a method called `loop` which loops its first argument over all cells in the AMR level (so each level instance performs its own loop). For the Proca norm diagnostic, among others, we compute the computation as
+```
+BoxLoops::loop(
+        make_compute_pack(Asquared, EM, z_field_diagnostic, background_init),
+        m_state_new, m_state_diagnostics, EXCLUDE_GHOST_CELLS);
+```
+The `make_compute_pack` bundles up several classes together which will be computed simultaneously. This loop method calls the `compute` method of each class in the `make_compute_pack`. The second and third argument are the different states of the grid cell. Since we need fresh matter data from the grid cells (right after the RK4 computations), we pass `state_new`. The third argument is where the `store_vars` method saves the computations to, in this case the diagnostic state. You can think of these states as different 'bins' that live on each cell. We want to take the new data that was just computed, perform a computation, and store the computation in the 'diagnostic' bin.
+
+This is the general procedure for defining new diagnostic variables and their computations. There is a large variety in what you can do but the key pieces that always must be present are
+ * Each class must contain a `compute` method with precisely the above signature.
+ * The computations should be stored correctly on the grid.
+ * The correct states must be passed to the `BoxLoops:loop` method.

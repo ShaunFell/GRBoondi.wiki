@@ -30,7 +30,13 @@ ProcaSquared(double a_dx, const std::array<double, CH_SPACEDIM> a_center,
 ```
 We pass the spatial resolution, which is a member of the AMR class. Then the center of the grid, which is a member of the ProcaSimulationParameter. Finally, an instance of the background class.
 
-Finally, the last member of the `ProcaSquared` class is the `compute` method. This method must *always* be present in every diagnostic class. This is the method that will be called to compute the quantities at each grid point. You can compute whatever you want in this method. Here, we compute the norm of the Proca field. Since we need the metric variables, we compute the grid cells coordinates and pass them to the background instance
+Finally, the last member of the `ProcaSquared` class is the `compute` method. This method must *always* be present in every diagnostic class. This is the method that will be called to compute the quantities at each grid point. The method's signature must be
+```
+template <class data_t> void compute(Cell<data_t> current_cell) const
+```
+The argument is an instance of the `Cell` class, which represents each cell of the grid.
+
+You can compute whatever you want in this method. Here, we compute the norm of the Proca field. Since we need the metric variables, we compute the grid cells coordinates and pass them to the background instance
 ```
 Coordinates<data_t> coords(current_cell, m_dx, m_center);
 
@@ -38,3 +44,24 @@ Coordinates<data_t> coords(current_cell, m_dx, m_center);
 MetricVars<data_t> metric_vars;
 m_background.compute_metric_background(metric_vars, coords);
 ```
+
+Since the matter variables are computed on the grid, we pull the data from the current cell as
+```
+const auto matter_vars = current_cell.template load_vars<MatterVars>();
+```
+
+Finally, we use some of the utilities of the `TensorAlgebra` namespace to compute the inverse of the spatial metric.
+```
+const auto gamma_UU{TensorAlgebra::compute_inverse_sym(metric_vars.gamma)};
+```
+
+With all the pieces, we can now compute the norm of the Proca field.
+```
+data_t Asquared;
+Asquared = -matter_vars.phi * matter_vars.phi;
+FOR2(i, j)
+{
+   Asquared += gamma_UU[i][j] * matter_vars.Avec[i] * matter_vars.Avec[j];
+};
+```
+We first define a scalar whose datatype is the templated datatype (which could be a double or a SIMD object). We then compute each term of the Proca norm. The `FOR2` is a preprocessor definition which stands for `for (int i{0}; i<3; i++){ for (int j{0}; j<3; j++){` and automatically takes the spatial dimension in to account. There are also [preprocessor definitions](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/utils/DimensionDefinitions.hpp) for `FOR1`, `FOR3`, `FOR4`, and `FOR5`.

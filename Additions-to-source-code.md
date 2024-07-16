@@ -1,0 +1,3 @@
+Adding additional functionality to GRBoondi is a fairly straightforward operation. Simply create your code and save the code in your examples root directory. For example, lets say you create a new simulation in `Examples/MyNewSim` and design a new diagnostic variable called `MyNewDiag.hpp`. This file should be stored as `Examples/MyNewSim/MyNewDiag.hpp`. It is always best practice to never modify anything in the `Source` directory unless you are developing for GRBoondi itself! While the spirit of open source software is that you can see and do whatever you want to the source code, you should always try to separate your development from the development of GRBoondi itself.
+
+## New Diagnostics

@@ -96,7 +96,13 @@ This is the general procedure for defining new diagnostic variables and their co
 
 # The Proca Field Class
 
-The `ProcaField` class handles all the modifications to the evolution equations. The most basic form of the Proca class can be seen in the [EMMinkowski](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/EMMinkowski/ProcaField.hpp) example. Here, no additional modifications to the evolution equations are made, as a result of the base theory being $L = - \frac{1}{4} F^{\mu \nu}F_{\mu \nu}$
+The `ProcaField` class handles all the modifications to the evolution equations. The most basic form of the Proca class can be seen in the [EMMinkowski](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/EMMinkowski/ProcaField.hpp) example. Here, no additional modifications to the evolution equations are made, as a result of the base theory being $L = - \frac{1}{4} F^{\mu \nu}F_{\mu \nu}$. 
+
+This example also spells out the necessary ingredients that are apart of the `ProcaField` class. The signature of the Proca class is very important. In the `EMMinkowski` example, its
+```
+class ProcaField : public BaseProcaField<DefaultBackground, ProcaField>
+```
+It inherits from the templated `BaseProcaField` class. The first template argument is the background class, in this case Minkowski space. The second argument is the `ProcaField` class itself. This might seem circular but it is an establish idiom called [**Curiously Recursive Template Pattern**](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern).
 
 # The Proca Field Level Class
 

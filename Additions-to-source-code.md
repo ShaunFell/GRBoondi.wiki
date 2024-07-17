@@ -182,8 +182,39 @@ virtual void initialData() override
 }
 ```
 
-# Initial Conditions
+This is the basic form of the level class. See [Hands on example with generalized Proca](https://github.com/ShaunFell/GRBoondi/wiki/Hands-on-example-with-generalized-Proca) for an example of a more complicated definition.
 
 # Simulation Parameters
+You will also need to define your own `SimulationParameters` class.
+
+The class signature is simple, since it just inherits from the `ProcaSimulationParameters` class.
+```
+class SimulationParameters : public ProcaSimulationParameters
+```
+where the `ProcaSimulationParameters` class takes care of loading the vast majority of the parameter file. 
+
+The public access sector should contain your constructor, which automatically calls the parameter reading methods and (optionally) parameter checking.
+```
+SimulationParameters(GRParmParse &pp) : ProcaSimulationParameters(pp)
+    {
+        read_params(pp);
+        check_params();
+    }
+```
+The vast majority of the parameter file gets loaded from `ProcaSimulationParameters(pp)`. If you have additional parameters, such as a user-defined definition of the center of the simulation or other parameters, you can define your own `read_params` method
+```
+void read_params(GRParmParse &pp)
+    {
+        pp.load("center", background_params.center, center);
+
+        // Initial EM field params
+        pp.load("initial_em_field", initial_conditions_params.init_amplitude);
+    }
+```
+where `background_params` and `initial_conditions_params` are the structs defined in the [background](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Background/DefaultBackground.hpp#L19) and [initial condition](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/EMMinkowski/InitialConditions.hpp#L20) classes
+
+
 
 # The Main File
+
+

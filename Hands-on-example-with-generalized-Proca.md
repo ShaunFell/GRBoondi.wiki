@@ -1,1 +1,1 @@
-The theory we want to study in this example is a non-linear Proca theory of the form $\mathcal{L}_2 = - \frac{1}{4} F^{\mu \nu}F_{\mu \nu} - \frac{\mu^2}{2} A^{\mu} A_{\mu} - \frac{\lambda}{4} \left(A^{\mu}A_{\mu}\right)^2$
+The theory we want to study in this example is a non-linear Proca theory of the form $$\mathcal{L}_2 = - \frac{1}{4} F^{\mu \nu}F_{\mu \nu} - \frac{\mu^2}{2} A^{\mu} A_{\mu} - \frac{\lambda}{4} \left(A^{\mu}A_{\mu}\right)^2$$

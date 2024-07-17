@@ -52,3 +52,17 @@ ProcaField(KerrSchild a_background, params_t a_params)
         this->m_G2 = a_G2;
     };
 ```
+
+Modifications to the stress energy tensor is very straightforward with these prebuilt modifications. In the `compute_emtensor_modifications` [method](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/ProcaField.hpp#L63), we simply have to call the corresponding method from the `L2` class
+```
+m_L2.compute_emtensor_modification(base_emtensor, vars, metric_vars, d1, d2, advec);
+```
+
+For the evolution equations, we also just call the corresponding method
+```
+m_L2.matter_rhs_modification(total_rhs, matter_vars, metric_vars, d1, d2, advec);
+```
+However, this time we want to add damping of the constraints in a fashion similar to the CCZ4 constraint damping. For the exact equations, see this [paper](http://arxiv.org/abs/2204.10868) or this [paper](http://arxiv.org/abs/1705.01544). At the level of the code, in the `matter_rhs_modification` method, we simply [add extra terms](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/ProcaField.hpp#L108) to the `Z` field evolution equations of the form
+```
+total_rhs.Z += ...
+```

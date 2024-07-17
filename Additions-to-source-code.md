@@ -156,9 +156,31 @@ template <class data_t>
         const MatterVars<data_t> &advec // value of the beta^i d_i(var) terms
     ) const {};
 ```
-These argument structures are also exact and need to always be of this form, since [they are called](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaField.impl.hpp#L191) in `BaseProcaField`.
+These argument structures are also exact and need to always be of this form, since [they are called](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaField.impl.hpp#L191) in `BaseProcaField`. See [Hands on example with generalized Proca](https://github.com/ShaunFell/GRBoondi/wiki/Hands-on-example-with-generalized-Proca) for examples of adding code in these methods.
 
 # The Proca Field Level Class
+
+The `ProcaFieldLevel` class takes care primarily of setting the initial conditions. The name of `ProcaFieldLevel` does not need to be fixed, it can be anything, such as [EMFieldLevel](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/EMMinkowski/EMFieldLevel.hpp). 
+
+The class should inherit from `BaseProcaFieldLevel`
+```
+class EMFieldLevel : public BaseProcaFieldLevel<DefaultBackground, ProcaField>
+```
+since the parent class takes care of many of the basic level methods, such as basic [pre-Plotting](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaFieldLevel.impl.hpp#L32) routines and the [RHS evaluation](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaFieldLevel.impl.hpp#L72). 
+
+The constructor you can just inherit from the parent class
+```
+using BaseProcaFieldLevel::BaseProcaFieldLevel;
+```
+unless you would like to do something more fancy.
+
+Notice that `BaseProcaFieldLevel` is an abstract class, since the [initial data](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaFieldLevel.hpp#L75) method is purely virtual. This means your level class, in this instance `EMFieldLevel`, must define the method
+```
+virtual void initialData() override
+{
+    ...
+}
+```
 
 # Initial Conditions
 

@@ -62,7 +62,8 @@ For the evolution equations, we also just call the corresponding method
 ```
 m_L2.matter_rhs_modification(total_rhs, matter_vars, metric_vars, d1, d2, advec);
 ```
-However, this time we want to add damping of the constraints in a fashion similar to the CCZ4 constraint damping. For the exact equations, see this [paper](http://arxiv.org/abs/2204.10868) or (in the standard Proca case) this [paper](http://arxiv.org/abs/1705.01544). At the level of the code, in the `matter_rhs_modification` method, we simply [add extra terms](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/ProcaField.hpp#L108) to the `Z` field evolution equations of the form
+However, this time we want to add damping of the constraints in a fashion similar to the CCZ4 constraint damping. For the exact equations, see this [paper](http://arxiv.org/abs/2204.10868) or (in the standard Proca case) this [paper](http://arxiv.org/abs/1705.01544). At the level of the code, in the `matter_rhs_modification` method, we simply [add extra terms](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/ProcaField.hpp#L108) to the `Z` field evolution equations and the evolution equations for the [temporal part of the Proca field](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/ProcaField.hpp#L127) of the form
 ```
 total_rhs.Z += ...
+total_rhs.phi += ...
 ```

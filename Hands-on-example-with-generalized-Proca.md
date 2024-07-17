@@ -2,7 +2,7 @@ The theory we want to study in this example is a non-linear Proca theory of the 
 
 The additional interaction term modifies the dynamics in a substantial way.
 
-#New Proca Class
+# New Proca Class
 
 The modifications to the dynamics enters via the `ProcaField` class. The first addition is new parameters. Here, we have a mass $\mu$, a non-linear coupling $\lambda$, and a generalized Proca coefficient $\alpha$. We will also introduce constraint-violation damping fields and so will need damping coefficients. The `ProcaField` class signature is
 ```
@@ -27,3 +27,28 @@ To use the prebuilt $L_2$ modified evolution equations, we simply type-alias the
 using L2_t = L2<NonlinearG2>;
 ```
 where we have defined `NonlinearG2` [explicitly](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearG2.hpp). An $G_2$ function thats slotted into the `L2` templated argument must contain a function called `compute_function` which computes the value of $G_2(A^{\mu}A_{\mu})$, $\frac{ \partial G_2(X)}{\partial X}$, and $\frac{ \partial^2 G_2(X)}{\partial X^2}$. See the `compute_function` [definition](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearG2.hpp#L32) for the implementation of $G_2$ in this example. 
+
+In the public access sector of the class, we define our members of the class, namely the background class instance, an instance of the parameters, and instances of the `L2` and `NonlinearG2` classes.
+```
+KerrSchild m_background;
+params_t m_params;
+L2_t m_L2;
+NonlinearG2 m_G2;
+```
+
+Given appropriate values of the parameters, the `ProcaField` constructor initializes these members appropriately
+```
+ProcaField(KerrSchild a_background, params_t a_params)
+        : BaseProcaField<KerrSchild, ProcaField>(a_background),
+          m_background(a_background), m_params(a_params)
+    {
+        // set up the L2 lagrangian
+
+        NonlinearG2::params_t G2_params{m_params.mass, m_params.self_interaction}; // Initialize G2 function parameters
+        L2_t::params_t L2_params{m_params.alpha2}; // Initialize L2 Lagrangian parameters
+
+        NonlinearG2 a_G2(G2_params);
+        this->m_L2 = L2_t(a_G2, L2_params);
+        this->m_G2 = a_G2;
+    };
+```

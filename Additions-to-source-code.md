@@ -102,7 +102,61 @@ This example also spells out the necessary ingredients that are apart of the `Pr
 ```
 class ProcaField : public BaseProcaField<DefaultBackground, ProcaField>
 ```
-It inherits from the templated `BaseProcaField` class. The first template argument is the background class, in this case Minkowski space. The second argument is the `ProcaField` class itself. This might seem circular but it is an establish idiom called [**Curiously Recursive Template Pattern**](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern).
+It inherits from the templated `BaseProcaField` class. The first template argument is the background class, in this case Minkowski space. The second argument is the `ProcaField` class itself. This might seem circular but it is an establish idiom called [**Curiously Recursive Template Pattern**](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern). The reason we do this is because C++ [does not allow](https://stackoverflow.com/questions/2354210/can-a-class-member-function-template-be-virtual) virtualized templated methods. The [MatterRHS](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaField.hpp#L65) method of the `BaseProcaField` class is templated over several types, primary the `data_t` type which allows either `double`'s or `SIMD` to be used. In order for users to add in modifications, we need the `ProcaField` class to overwrite parts of the evolution equations, which means overriding some templated methods of the `BaseProcaField` class. This means a templated method needs to also be virtual, which is not allowed. Fortunately, the CRTP idiom allows such modifications. At the level of the user interface, the class inheritance simply needs to be as above, a simple addition for a powerful feature.
+
+Moving on, normally you will need matter, metric, and derivative variables, so in the protected access sector of the `ProcaField` class, we attached type-aliased names for the different variable types
+```
+protected:
+    template <class data_t>
+    using MatterVars = typename ADMProcaVars::MatterVars<data_t>;
+
+    template <class data_t>
+    using MatterVarsD2 = typename ADMProcaVars::Diff2MatterVars<data_t>;
+
+    template <class data_t>
+    using MetricVars = typename ADMFixedBGVars::template Vars<data_t>;
+```
+where `ADMProcaVars` are the Proca variables and `ADMFixedBGVars` are the spacetime variables. 
+
+In the public access sector, the `ProcaField` class needs parameters housed in a `struct`
+```
+public:
+    struct params_t
+    {
+    };
+```
+This is the basic form. Normally, you would want things like the Proca mass or damping coefficients. See [Hands on example with generalized Proca](https://github.com/ShaunFell/GRBoondi/wiki/Hands-on-example-with-generalized-Proca) for an example of this.
+
+The constructor needs to initialize the inherited class, so it takes the form
+```
+ProcaField(DefaultBackground a_background, params_t a_params)
+        : BaseProcaField<DefaultBackground, ProcaField>(a_background){};
+```
+The argument structure for the class is exact and must always be this form, since it's called in the `BaseProcaFieldLevel` class.
+
+Finally, the two methods that take care of the actual modifications to the stress energy tensor and the evolution equations are
+```
+template <class data_t>
+    void compute_emtensor_modification(
+        emtensor_t<data_t>
+            &base_emtensor, // pass by reference to allow modifications
+        const MatterVars<data_t> &vars, const MetricVars<data_t> &metric_vars,
+        const MatterVars<Tensor<1, data_t>> &d1,
+        const MatterVarsD2<Tensor<2, data_t>> &d2, // 2nd derivs
+        const MatterVars<data_t> &advec // value of the beta^i d_i(var) terms
+    ) const {};
+
+    template <class data_t, template <typename> class rhs_vars_t>
+    void matter_rhs_modification(
+        rhs_vars_t<data_t> &total_rhs,         // RHS terms for all vars
+        const MatterVars<data_t> &matter_vars, // the value fo the variables
+        const MetricVars<data_t> &metric_vars,
+        const MatterVars<Tensor<1, data_t>> &d1,   // value of 1st derivs
+        const MatterVarsD2<Tensor<2, data_t>> &d2, // 2nd derivs
+        const MatterVars<data_t> &advec // value of the beta^i d_i(var) terms
+    ) const {};
+```
+These argument structures are also exact and need to always be of this form, since [they are called](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Matter/BaseProcaField.impl.hpp#L191) in `BaseProcaField`.
 
 # The Proca Field Level Class
 

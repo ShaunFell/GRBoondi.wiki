@@ -255,5 +255,5 @@ int main(int argc, char *argv[])
 
 # A Hands on Example
 
-In the [[next page|Hands on example with generalized Proca]], we will go over all these steps in a much more complicated implementation: That of a non-linear Proca theory on a Kerr background. All these classes and functions will be used in a real-world example. See 
+In the [[next page|Hands on example with generalized Proca]], we will go over all these steps in a much more complicated implementation: That of a non-linear Proca theory on a Kerr background. All these classes and functions will be used in a real-world example. 
 

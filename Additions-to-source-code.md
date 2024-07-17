@@ -223,9 +223,37 @@ Beyond that, you are free to include whatever parameters you want in the simulat
  * You appropriately define them in your parameter file.
  * You have a place for them to be stored, such as in a struct attached to a class.
  * you load them using the `SimulationParameters` class as above.
-
+See [Hands on example with generalized Proca](https://github.com/ShaunFell/GRBoondi/wiki/Hands-on-example-with-generalized-Proca) for a much more complicated implementation of this class.
 
 
 # The Main File
 
+The main file is probably the most simple function you will write. Normally, there is a lot of boiler plate code that goes in to the main function. However, since the vast majority of the code is constant between all generalized Proca simulation, GRBoondi relegates all this code to a single function, called [runGRBoondi](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Core/runGRBoondi.hpp#L32). Your main function is simply then, in the case of the `EMMinkowski` example, 
+```
+int main(int argc, char *argv[])
+{
+    mainSetup(argc, argv); // setup MPI processes
+
+    int status = runGRBoondi<EMFieldLevel>(
+        argc, argv); // run simulation with modified level class
+
+    if (status == 0)
+    {
+        pout() << "GRBoondi finished." << std::endl;
+    }
+    else
+    {
+        pout() << "GRBoondi failed with return code " << status << std::endl;
+    }
+
+    mainFinalize(); // cleanup MPI processes
+    return 0.;
+}
+```
+`mainSetup` sets up the various MPI processes. Next, you execute the simulation with your own level class as `runGRBoondi<yourlevelclass>(argc, argv)`. This function is templated over the level class, so you simply have to pass your own class to it, which should usually inherit from the `BaseProcaFieldLevel` class so that it has all the correct method definitions. You can optionally print out messages to screen. Finally, you clean up the MPI processes using `mainFinalize` to clear all the memory again. Then a return integer. Thats it! You can always write your own main function instead of using the default GRBoondi one as well.
+
+
+# A Hands on Example
+
+In the [[next page|Hands on example with generalized Proca]], we will go over all these steps in a much more complicated implementation: That of a non-linear Proca theory on a Kerr background. All these classes and functions will be used in a real-world example. See 
 

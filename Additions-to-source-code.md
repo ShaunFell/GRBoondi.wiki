@@ -211,7 +211,18 @@ void read_params(GRParmParse &pp)
         pp.load("initial_em_field", initial_conditions_params.init_amplitude);
     }
 ```
-where `background_params` and `initial_conditions_params` are the structs defined in the [background](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Background/DefaultBackground.hpp#L19) and [initial condition](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/EMMinkowski/InitialConditions.hpp#L20) classes
+where `background_params` and `initial_conditions_params` are the structs defined in the [background](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Source/Background/DefaultBackground.hpp#L19) and [initial condition](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/EMMinkowski/InitialConditions.hpp#L20) classes. We have attached them to the `SimulationParameters` class as members in the public access sector
+```
+    // parameters of kerr bh
+    DefaultBackground::params_t background_params;
+
+    // initial conditions parameters
+    Initial_EM_Conditions::params_t initial_conditions_params;
+```
+Beyond that, you are free to include whatever parameters you want in the simulation as long as
+ * You appropriately define them in your parameter file.
+ * You have a place for them to be stored, such as in a struct attached to a class.
+ * you load them using the `SimulationParameters` class as above.
 
 
 

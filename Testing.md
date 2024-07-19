@@ -1,0 +1,1 @@
+[Boyd](https://depts.washington.edu/ph506/Boyd.pdf) defines an idiot as **anyone who publishes a calculation without checking it against an identical computation with smaller N OR without evaluating the residual of the pseudospectral approximation via finite differences...**.

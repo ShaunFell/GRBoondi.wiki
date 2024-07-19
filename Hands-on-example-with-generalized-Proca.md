@@ -165,6 +165,4 @@ BHParamFile.write_time_data_line({m_time,
 ## [Additional pre-Plot level](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearProcaFieldLevel.hpp#L152)
 
 In this method, right before we generate the plot files, we want to compute an additional diagnostic. For this Proca theory, we have a second-class constraint 
-$$
-\frac{ \partial G_2(X)}{\partial X} - 2 \phi^2 \frac{\partial^2 G_2(X)}{\partial X^2}
-$$
+$$\frac{ \partial G_2(X)}{\partial X} - 2 \phi^2 \frac{\partial^2 G_2(X)}{\partial X^2}$$

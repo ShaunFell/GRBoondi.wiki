@@ -164,5 +164,106 @@ BHParamFile.write_time_data_line({m_time,
 
 ## [Additional pre-Plot level](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearProcaFieldLevel.hpp#L152)
 
-In this method, right before we generate the plot files, we want to compute an additional diagnostic. For this Proca theory, we have a second-class constraint 
-$$\frac{ \partial G_2(X)}{\partial X} - 2 \phi^2 \frac{\partial^2 G_2(X)}{\partial X^2}$$
+In this method, right before we generate the plot files, we want to compute an additional diagnostic. For this Proca theory, we have two second-class constraints, $C_1$ and $C_2$. Their Poisson bracket tells us these are second class.
+$$[C_1,C_2] = \frac{ \partial G_2(X)}{\partial X} - 2 \phi^2 \frac{\partial^2 G_2(X)}{\partial X^2}$$
+It's been shown that this quantity, when it becomes zero, is responsible for the Proca field losing its well-definedness. In other words, its temporal evolution breaks down and we are no longer able to evolve the Proca field beyond this point. This is hence a very important quantity to extract from the simulation. We define a [new diagnostic quantity](https://github.com/ShaunFell/GRBoondi/blob/main/Examples/NonLinearProcaKerrBH/SecondClassConstraint.hpp) that computes this quantity from the grid variables and stores it to the diagnostic parts of the grid cells. 
+```
+data_t gnn{dVdA - 2 * matter_vars.phi * matter_vars.phi * dVddA};
+
+// save back to chombo grid
+current_cell.store_vars(gnn, c_gnn);
+```
+In the `additionalPrePlotLevel` method, we simply loop this class over the levels cells
+```
+        // Initialize the background class
+        KerrSchild kerr_schild(m_p.background_params, m_dx);
+
+        // Initialize the Proca field class
+        ProcaField proca_field(kerr_schild, m_p.matter_params);
+
+        // Initialize the constraint class, to be computed on the grid
+        SecondClassConstraint<KerrSchild> constraint(m_dx, m_p.center,
+                                                     kerr_schild, proca_field);
+
+        // Loop over the box cells and compute the constraint on the grid
+        BoxLoops::loop(constraint, m_state_diagnostics, m_state_diagnostics,
+                       SKIP_GHOST_CELLS);
+```
+saving the data to the `m_state_diagnostics` bin of the cell and skipping the ghost cells, since we don't care about using the interpolator or computing derivatives.
+
+## pre-Tag Cells
+
+Since the second class constraints determine where the evolution breaks down, its very important that we track where exactly this quantity becomes small and increase the resolution there. This is to help mitigate potential finite differencing errors from exacerbating the inherent numerical difficulties in simulating this region. To accomplish this, we define a new tagging criterion for the grid cells and activate this new criterion only after a certain user-defined time.
+
+Right before tagging, we should make sure the quantity is well-defined at this time in the simulation. We can activate this new tagging using a conditional.
+```
+if (m_p.activate_gnn_tagging && m_time > m_dt)
+```
+We then compute the constraint quantity and save to the diagnostic state of the cells, in preparation for the tagging method.
+```
+SecondClassConstraint<KerrSchild> constraint(
+  m_dx, m_p.center, kerr_schild, proca_field);
+
+// Loop over the box cells and compute the constraint on the grid
+BoxLoops::loop(constraint, m_state_new, m_state_diagnostics,
+  SKIP_GHOST_CELLS);
+```
+We also choose to excise within the horizon to prevent large errors from messing up the AMR grid
+```
+ExcisionDiagnostics<ProcaField, KerrSchild> excisor(
+    kerr_schild, m_dx, m_p.center, m_p.diagnostic_inner_boundary,
+    m_p.diagnostic_outer_boundary, vars_to_excise);
+
+// excise within the excision zone
+BoxLoops::loop(excisor, m_state_diagnostics, m_state_diagnostics,
+               SKIP_GHOST_CELLS, disable_simd());
+```
+
+## Tagging Criterion
+
+Finally, we compute the new tagging criterion and prepare the grid for re-organization.
+
+We first decide if we want to use the new criterion
+```
+bool activate_gnn_tagging =
+            (m_time > 0.0 && m_p.activate_gnn_tagging) ? true : false;
+```
+Then we simply loop the criterion class over the cells and save the tagging data to the `tagging_criterion` state.
+```
+CustomTaggingCriterion tagger(m_dx, m_level, m_p.grid_scaling * m_p.L,
+                              m_p.initial_ratio, m_p.regrid_threshold,
+                              m_p.center, activate_gnn_tagging);
+
+// Loop over the box cells and compute the tagging criterion
+BoxLoops::loop(tagger, current_state_diagnostics, tagging_criterion);
+```
+
+### Custom tagging criteria
+
+The tagging criterion [we define](https://github.com/ShaunFell/GRBoondi/blob/main/Examples/NonLinearProcaKerrBH/CustomTaggingCriterion.hpp) for this example uses both a fixed grid and the new constraint tagging. We define the class just as we would for any other class, such as the diagnostics classes.
+```
+protected:
+    const double m_dx;
+    const double m_L;
+    const double m_init_ratio;
+    const std::array<double, CH_SPACEDIM> m_center;
+    const int m_level;
+    const bool m_activate_gnn_tagging;
+    const double m_threshold;
+
+  public:
+    CustomTaggingCriterion(double dx, int a_level, double a_L, double a_ratio,
+                           double a_threshold,
+                           std::array<double, CH_SPACEDIM> a_center,
+                           bool activate_gnn_tagging)
+        : m_dx(dx), m_L(a_L), m_init_ratio(a_ratio), m_center(a_center),
+          m_level(a_level), m_activate_gnn_tagging(activate_gnn_tagging),
+          m_threshold(a_threshold){};
+```
+Whatever variables we need from the level classes, we pass to the constructor and set as class members.
+
+The fixed grid tagging is defined via
+```
+data_t FixedGridTagging(Cell<data_t> current_cell) const
+```
+and we use the same basic definition from [GRChombo](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/TaggingCriteria/FixedGridsTaggingCriterion.hpp). We basically double the resolution for every halfing of the distance to the center of the computational box. Since AMR levels are given identifiers called `m_level`, we define the resolution by $2^{-m_level}$.

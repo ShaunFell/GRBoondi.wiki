@@ -18,3 +18,5 @@ Here we will elucidate:
 
 
 For code formatting and performance optimization guides, check out GRChombo's wiki pages, specifically the [performance optimization](https://github.com/GRTLCollaboration/GRChombo/wiki/Performance-optimisation) page and the [clang format](https://github.com/GRTLCollaboration/GRChombo/wiki/Using-Clang-Format) page. GRBoondi comes shipped with its own clang format file, so when using `clang-format`, use GRBoondi's file for this purpose. Additionally, we use `clang-format` version 13.
+
+Since GRBoondi is a derivative of GRChombo, all their debugging tools are applicable to GRBoondi as well, See [this wiki page](https://github.com/GRTLCollaboration/GRChombo/wiki/Debugging-tools).

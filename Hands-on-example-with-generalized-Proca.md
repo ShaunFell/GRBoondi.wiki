@@ -295,3 +295,6 @@ and store that value to the grid
 current_cell.store_vars(criterion, 0);
 ```
 That's it for the new tagging criterion! When each level calls the tagging method, this class will be run and updating the AMR grid according to this new class.
+
+
+That's all there is to adding a new simulation. There are not that many moving pieces. Once the basic structure of GRBoondi is understood, adding new simulations, along with your own custom tagging and diagnostic variables, becomes very easy.

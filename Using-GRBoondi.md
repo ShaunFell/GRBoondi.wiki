@@ -13,7 +13,5 @@ Here we will elucidate:
  - [[Creating your workspace|Creating your workspace]]. This will help you create your simulation directory.
  - [[Additions to source code|Additions to source code]]. Here the methodology of creating additional source files will be explained.
  - [[Hands on example with generalized Proca|Hands on example with generalized Proca]]. This will explain in a hand-on way how to create a new simulation using an existing example.
- - [[Code Formatting|Code Formatting]]. The overall format methodology will be explained and how you can very easily format your code using existing tools.
  - [[Updating your Branch|Updating your Branch]]. Retrieving the most up-to-date code from the GRBoondi repo is explained here.
- - [[Performance Optimizations|Performance Optimizations]]. General tips and tricks for squeezing out all the performance potential of GRBoondi is elucidated.
  - [[Testing|Testing]]. Generals tips and recommendations for testing your code and ensuring proper convergence is explained here.

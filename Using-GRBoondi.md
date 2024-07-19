@@ -1,6 +1,6 @@
 We assume you were successful in [compiling](https://github.com/ShaunFell/GRBoondi/wiki/Compiling-GRBoondi) the examples and test units, ensuring your setup works properly.
 
-Here we aim to give a broad outline of using GRBoondi and how it is structured. If you still have further questions after reading these pages, feel free to contact us.
+Here we aim to give a broad outline of using GRBoondi and how it is structured. If you still have further questions after reading these pages, feel free to contact us. It should be noted that GRBoondi is not meant to be a black box. A large effort was put in to crafting succinct comments in the code, to help elucidate what is happening. Should you have suggestions or comments on the in-code documentation, please reach out to us!
 
 Here we will elucidate:
 

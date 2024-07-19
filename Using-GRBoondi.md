@@ -15,6 +15,7 @@ Here we will elucidate:
  - [[Hands on example with generalized Proca|Hands on example with generalized Proca]]. This will explain in a hand-on way how to create a new simulation using an existing example.
  - [[Updating your Branch|Updating your Branch]]. Retrieving the most up-to-date code from the GRBoondi repo is explained here.
  - [[Testing|Testing]]. Generals tips and recommendations for testing your code and ensuring proper convergence is explained here.
+ - [[Visualization|Visualization]] explains how to use GRBoondi's inbuilt visualization tools.
 
 
 For code formatting and performance optimization guides, check out GRChombo's wiki pages, specifically the [performance optimization](https://github.com/GRTLCollaboration/GRChombo/wiki/Performance-optimisation) page and the [clang format](https://github.com/GRTLCollaboration/GRChombo/wiki/Using-Clang-Format) page. GRBoondi comes shipped with its own clang format file, so when using `clang-format`, use GRBoondi's file for this purpose. Additionally, we use `clang-format` version 13.

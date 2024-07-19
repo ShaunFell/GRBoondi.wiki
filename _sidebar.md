@@ -22,9 +22,7 @@
    - [[Creating your workspace|Creating your workspace]]
    - [[Additions to source code|Additions to source code]]
    - [[Hands on example with generalized Proca|Hands on example with generalized Proca]]
- - [[Code Formatting|Code Formatting]]
  - [[Updating your Branch|Updating your Branch]]
- - [[Performance Optimizations|Performance Optimizations]]
  - [[Testing|Testing]]
 
 

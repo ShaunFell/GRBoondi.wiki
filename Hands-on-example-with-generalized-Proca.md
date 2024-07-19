@@ -266,4 +266,4 @@ The fixed grid tagging is defined via
 ```
 data_t FixedGridTagging(Cell<data_t> current_cell) const
 ```
-and we use the same basic definition from [GRChombo](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/TaggingCriteria/FixedGridsTaggingCriterion.hpp). We basically double the resolution for every halfing of the distance to the center of the computational box. Since AMR levels are given identifiers called `m_level`, we define the resolution by $2^{-\text{m\_level}}$.
+and we use the same basic definition from [GRChombo](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/TaggingCriteria/FixedGridsTaggingCriterion.hpp). We basically double the resolution for every halfing of the distance to the center of the computational box. Since AMR levels are given identifiers called `m_level`, we define the resolution by $2^{-\text{m\\_level}}$.

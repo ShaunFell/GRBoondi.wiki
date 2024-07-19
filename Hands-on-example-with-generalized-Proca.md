@@ -266,4 +266,22 @@ The fixed grid tagging is defined via
 ```
 data_t FixedGridTagging(Cell<data_t> current_cell) const
 ```
-and we use the same basic definition from [GRChombo](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/TaggingCriteria/FixedGridsTaggingCriterion.hpp). We basically double the resolution for every halfing of the distance to the center of the computational box. Since AMR levels are given identifiers called `m_level`, we define the resolution by $2^{-\text{m\\_level}}$.
+and we use the same basic definition from [GRChombo](https://github.com/GRTLCollaboration/GRChombo/blob/main/Source/TaggingCriteria/FixedGridsTaggingCriterion.hpp). We basically double the resolution for every halfing of the distance to the center of the computational box. Since AMR levels are given identifiers called `m_level`, we define the regridding by computing $2^{-\text{m\\_level}}$ and determining which cells in the loop fall within this fraction of the total length of the box. 
+
+The constraint tagging is very simple in this case. We simply have to load in the data we computed in the `preTagCells` method and determine if the value falls below a critical threshold.
+```
+        data_t criterion{0.};
+
+        if (m_activate_gnn_tagging)
+        {
+            auto gnn_data = current_cell.load_vars(
+                c_gnn); // load the gnn diagnostic data from the grid
+            auto gnn_data_abs =
+                abs(gnn_data); // compute the absolute value, taking into
+                               // account SIMD functionality
+            auto gnn_criterion =
+                m_threshold * m_threshold /
+                gnn_data_abs; // Invert the gnn value to obtain the criterion
+            criterion += gnn_criterion; // add back to the criterion value
+        };
+```

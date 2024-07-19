@@ -1,0 +1,1 @@
+GRBoondi is an ever-evolving code base so it is a very good idea to regularly update your code against this repo's main branch. You should usually always update your code when starting a new project and probably keep that version during the projects course, unless bug fixes/security updates are pushed to this repo's main branch.

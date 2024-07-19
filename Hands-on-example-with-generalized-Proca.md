@@ -270,18 +270,28 @@ and we use the same basic definition from [GRChombo](https://github.com/GRTLColl
 
 The constraint tagging is very simple in this case. We simply have to load in the data we computed in the `preTagCells` method and determine if the value falls below a critical threshold.
 ```
-        data_t criterion{0.};
+data_t criterion{0.};
 
-        if (m_activate_gnn_tagging)
-        {
-            auto gnn_data = current_cell.load_vars(
-                c_gnn); // load the gnn diagnostic data from the grid
-            auto gnn_data_abs =
-                abs(gnn_data); // compute the absolute value, taking into
-                               // account SIMD functionality
-            auto gnn_criterion =
-                m_threshold * m_threshold /
-                gnn_data_abs; // Invert the gnn value to obtain the criterion
-            criterion += gnn_criterion; // add back to the criterion value
-        };
+if (m_activate_gnn_tagging)
+{
+  auto gnn_data = current_cell.load_vars(c_gnn); // load the gnn diagnostic data from the grid
+  auto gnn_data_abs = abs(gnn_data); // compute the absolute value, taking into account SIMD functionality
+  auto gnn_criterion = m_threshold * m_threshold / gnn_data_abs; // Invert the gnn value to obtain the criterion
+  criterion += gnn_criterion; // add back to the criterion value
+};
 ```
+
+In the `compute` method, we simply have to call these two criterion methods
+```
+data_t FixedGridsTaggingCriterion{FixedGridTagging(current_cell)};
+data_t gnnTaggingCriterion{gnnTagging(current_cell)};
+```
+then take their maximum values
+```
+data_t criterion{simd_max(FixedGridsTaggingCriterion, gnnTaggingCriterion)};
+```
+and store that value to the grid
+```
+current_cell.store_vars(criterion, 0);
+```
+That's it for the new tagging criterion! When each level calls the tagging method, this class will be run and updating the AMR grid according to this new class.

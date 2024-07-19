@@ -24,6 +24,7 @@
    - [[Hands on example with generalized Proca|Hands on example with generalized Proca]]
  - [[Updating your Branch|Updating your Branch]]
  - [[Testing|Testing]]
+ - [[Making Plots|Making Plots]]
 
 
 [[Contributions|Contributions]]

@@ -73,3 +73,94 @@ That completes the `ProcaField` class! It's a very straightforward procedure to 
 
 
 # New Level Class
+
+The Proca field level class is responsible for executing all steps of the simulation on its own respective AMR level. The most basic functionality is defining the initial data for the simulation. The non-linear Proca simulation override several other methods inherited from `BaseProcaFieldLevel`. The class declaration is
+```
+class ProcaFieldLevel : public BaseProcaFieldLevel<KerrSchild, ProcaField>
+```
+In this example, we override not just the `initialData` method, but also the `additionalPostTimeStep`, `additionalprePlotLevel`, `preTagCells`, and `computeTaggingCriterion` methods.
+
+## [Initial Data](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearProcaFieldLevel.hpp#L26)
+For the initial data, we use [analytic approximations](http://arxiv.org/abs/1705.01544) to provide an estimate for what the Proca cloud should look like. We initialize the class and loop over the `m_state_new` grid cells to set the initial data to the new state of the simulation data
+```
+        KerrSchild kerr_schild(m_p.background_params, m_dx);
+
+        // Initialize the initial conditions class
+        Initial_Proca_Conditions initial_conditions(
+            m_dx, m_p.initial_conditions_params, m_p.matter_params,
+            m_p.background_params, kerr_schild);
+
+        // Loop over box cells and assign initial Proca field
+        BoxLoops::loop(initial_conditions, m_state_new, m_state_new,
+                       INCLUDE_GHOST_CELLS);
+```
+We want to loop over the ghost cells as well since we need good data for the derivative stencils. Since we're in the fixed background approximation, we want to remove most of the data within the black hole horizon, to avoid the large errors near the singularity escaping the horizon and contaminating the rest of the simulation. We use GRBoondi's built-in excision code to do this.
+```
+        ExcisionEvolution<ProcaField, KerrSchild> excisor(
+            m_dx, m_p.center, m_p.evolution_excision_width, kerr_schild);
+
+        // Loop over box cells and excise cells within horizon
+        BoxLoops::loop(excisor, m_state_new, m_state_new, SKIP_GHOST_CELLS,
+                       disable_simd()); // disable SIMD for this loop since
+                                        // excision doesnt use SIMD
+```
+where `evolution_excision_width` is user-defined in the parameter files and is the fraction of the horizon radius within which we should excise. We also need to disable `SIMD` since the excision code uses conditional statements to determine which cells to excise. 
+
+## [Additional Post-Timestep](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearProcaFieldLevel.hpp#L53)
+
+This method adds additional functionality beyond the base post-timestep routines. Here, we showcase the time data containers and how to use them to impose a linear evolution of the black hole, even in this fixed background approximation.
+
+We first choose to execute this code only after the coarsest level has taken a timestep. This is to ensure synchronicity of the levels, since we use sub-cycling, i.e. different levels take a different number of timesteps within a given timeframe. This is accomplished by using the built-in functions to determine if the coarsest level just took a timestep or not.
+```
+        int min_level =
+            m_p.extraction_params
+                .min_extraction_level(); // get the minimum level for
+                                         // extraction, as specified in
+                                         // parameter file
+        bool at_course_timestep_on_any_level =
+            at_level_timestep_multiple(min_level);
+```
+`min_level` is a user-defined parameter to specify which level the code should run at, in this case the coarsest level.
+
+We run the code using a simple conditional
+```
+if (m_time >= m_p.relaxation_time && m_p.evolve_bh &&
+            m_p.activate_extraction && m_level == min_level &&
+            at_course_timestep_on_any_level)
+        {
+```
+
+We extract the flux data from the container simply as
+```
+        double Edot_horizon = m_flux_container[m_time][0][Edot_inx];
+        double Jdot_horizon = m_flux_container[m_time][0][Jdot_inx];
+```
+where we will define the flux container later. We then evolve the black hole using [simple balance laws](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearProcaFieldLevel.hpp#L100)
+
+We also choose to save the data from the black hole evolution to file using GRChombo utilities. First, we define our file object.
+```
+SmallDataIO BHParamFile(m_p.data_path + "BHEvolution", m_dt, m_time,
+                                    m_restart_time, SmallDataIO::APPEND,
+                                    first_step);
+```
+We remove any duplicate time data that might be present.
+```
+BHParamFile.remove_duplicate_time_data();
+```
+If the simulation is at the very first time step, we should write a header line to the file.
+```
+        if (first_step)
+        {
+            std::vector<std::string> header = {"time", "mass", "spin"};
+            BHParamFile.write_header_line(header);
+        }
+```
+Then we actually write the data using the builtin methods
+```
+BHParamFile.write_time_data_line({m_time,
+                                  m_p.background_params.mass,
+                                  m_p.background_params.spin});
+```
+
+## [Additional pre-Plot level](https://github.com/ShaunFell/GRBoondi/blob/4e38914a435aa9b179a9f6261231609f8fb49283/Examples/NonLinearProcaKerrBH/NonlinearProcaFieldLevel.hpp#L152)
+

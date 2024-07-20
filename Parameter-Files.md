@@ -1,13 +1,13 @@
 # Summary
 
-Parameter files contain the user-defined parameters important for a simulation. They are inputted into the simulation by passing the path to the parameter file to the first argument of the executable. For example, if the simulation executable is called `mysim` and the parameter file is named `myparamfile`, then you simply execute the simulation as
+Parameter files contain the user-defined parameters important for a simulation. They are inputted into the simulation by passing the path to the parameter file to the first argument of the executable. For example, if the simulation executable is called `mysim` and the parameter file is named `myparamfile.txt`, then you simply execute the simulation as
 ```
-./mysim myparamfile
+./mysim myparamfile.txt
 ```
 
 If you want to simply check the parameters are sensible without executing the full simulation, you can pass `-check_params` after the parameter file in the executable to perform a check of the parameters.
 ```
-./mysim myparamfile -check_params
+./mysim myparamfile.txt -check_params
 ```
 
 The most important parameters that you should really pay attention to are

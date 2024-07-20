@@ -14,7 +14,7 @@ The most important parameters that you should really pay attention to are
  * `output_path`: the output directory for all simulation-related files
  * `max_level`: sets the number of refinement levels of the grid. Severely affects memory usage!
  * `N_full` and `L_full`: Sets the number of grid cells along a given edge and the coordinate size of the computational box, respectively. Severely affects memory usage!
- * `dt_multiplier`: Sets the temporal timestep relative to the spatial resolution $\delta t = \text{(dt\_multiplier)} * \delta x$
+ * `dt_multiplier`: Sets the temporal timestep relative to the spatial resolution $\delta t = (\text{dt\\_multiplier}) * \delta x$
  * `sigma`: The Kreiss-Oliger dissipation coefficient. Determines the strength of high-frequency noise suppression.
 
 Check out the [Examples](https://github.com/ShaunFell/GRBoondi/tree/main/Examples) directory for different examples of parameter files.

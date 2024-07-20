@@ -12,7 +12,7 @@ See [[Visualization|Visualization]] for the specific usage of the plotting tools
 
 You can install all the python packages using `pip`.
 ```
-python -m pip install matplotlib pandas numpy re
+python -m pip install matplotlib pandas numpy
 ```
 
 Besides python and its packages, the only extra program you will need to install is `visit`. You can grab the latest version from [here](https://visit-dav.github.io/visit-website/releases-as-tables/). Follow the [visit installation guide](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/getting_started/Installing_VisIt.html) to install visit in your home directory, unless your cluster already supports it.

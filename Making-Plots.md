@@ -2,7 +2,7 @@ The visualization tools shipped with GRBoondi heavily rely on python and the mas
 
 The visit version used to build these tools is 3.3.3 and the python version was 3.9.1. It's therefore recommended you use at least these versions.
 
-The ffmpeg version used is 5.1.3, so anything later version should work fine. 
+The ffmpeg version used is 5.1.3, so any later version should work fine. 
 
 If you have any problems using versions later than these listed version, I ask you reach out to me to figure out what the issue is.
 

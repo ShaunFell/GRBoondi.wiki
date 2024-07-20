@@ -134,7 +134,6 @@ The parallelization-specific parameters are under the header `[EngineConfig]`, w
 The third plotting routine featured in GRBoondi is a very simple lineout plotter called `IntegralsPlot.py`. It'll take the integral files output from GRBoondi and generate a line plot overtime. This is very useful for quickly visualizing the various integral over time, including flux integrals.
 
 You will need 
- * pandas >= 1.3.4
- * numpy >= 1.26.2
- * matplotlib >= 3.4.3
- * re >= 2.2.1
+ * matplotlib >= 3.9.1
+ * numpy >= 2.0.0
+ * pandas >= 2.2.2

@@ -1,6 +1,29 @@
+# Summary
+
+Parameter files contain the user-defined parameters important for a simulation. They are inputted into the simulation by passing the path to the parameter file to the first argument of the executable. For example, if the simulation executable is called `mysim` and the parameter file is named `myparamfile`, then you simply execute the simulation as
+```
+./mysim myparamfile
+```
+
+If you want to simply check the parameters are sensible without executing the full simulation, you can pass `-check_params` after the parameter file in the executable to perform a check of the parameters.
+```
+./mysim myparamfile -check_params
+```
+
+The most important parameters that you should really pay attention to are
+ * `output_path`: the output directory for all simulation-related files
+ * `max_level`: sets the number of refinement levels of the grid. Severely affects memory usage!
+ * `N_full` and `L_full`: Sets the number of grid cells along a given edge and the coordinate size of the computational box, respectively. Severely affects memory usage!
+ * `dt_multiplier`: Sets the temporal timestep relative to the spatial resolution $\delta t = \text{(dt_multiplier)} * \delta x$
+ * `sigma`: The Kreiss-Oliger dissipation coefficient. Determines the strength of high-frequency noise suppression.
+
+Check out the [Examples](https://github.com/ShaunFell/GRBoondi/tree/main/Examples) directory for different examples of parameter files.
+
+See below for a more extensive description of the parameter options. Also see the [GRChombo parameter guide](https://github.com/GRTLCollaboration/GRChombo/wiki/Guide-to-parameters) for an alternative description.
+
 # Parameter Files
 
-Parameter files contain the user-defined parameters important for a simulation. Parameter files are broadly broken up into 9 pieces:
+Parameter files are broadly broken up into 9 pieces:
 
 ## File system
 

@@ -8,7 +8,7 @@ Visit isn't a difficult piece of software to use, and due to its large versatili
 
 ## PostProcessing
 
-Currently, there exists three plotting routines for data visualization, the first two leveraging Visit's extensive function list and the last using pythons Matplotlib
+Currently, there exists three plotting routines for data visualization, the first two leveraging Visit's extensive function list and the last using Matplotlib
 
 ### 2D Slices
 
@@ -23,9 +23,9 @@ The main source code for the 2D plotting routine is in GRBoondi/PostProcessing/2
     - This should be a subset of `plot_vars` in the simulation parameter file
     - It takes the form `plot_variables = var1 var2 var3 ...`
 - `set_plot_bounds_<i>`
-    - This is the flag specifying whether the i'th variables plot values should be clipped
+    - This is the flag specifying whether the i-th variables plot values should be clipped
 - `plot_variables_range_<i>`
-    - This is a list of 2 values specifying the lower and upper range of the i'th variables plot values
+    - This is a list of 2 values specifying the lower and upper range of the i-th variables plot values
 - `plot_u_min`, `plot_u_max`, `plot_v_min`, `plot_v_max`
     - These are floats specifying the boundaries of the plot axes, where `u` corresponds to the x-axis and `v` correspond to the y-axis
     - For example, setting `plot_u_min = 0 plot_u_max = 512 plot_v_min = 0 plot_v_max = 512`  will create a 2D plot where the x-axis and y-axis range from 0 to 512
@@ -97,7 +97,7 @@ Sometimes its difficult to find the right opacity values to make the plot look n
 
 ### Parallel Engine
 
-As mentioned, Visit has the capability to run its visualization engine using MPI processes, allowing for massive parallelization. The plot routines just mentioned also take advantage of this. In the plot parameter file, you can specify a handleful of engine parameters, like launching the engine on a job scheduler, e.g. Slurm. This has the advantage of utilizing the massive computational power available in high performance computing clusters to generate plots from large datasets. 
+As mentioned, Visit has the capability to run its visualization engine using MPI processes, allowing for massive parallelization. The plot routines just mentioned also take advantage of this. In the plot parameter file, you can specify a handful of engine parameters, like launching the engine on a job scheduler, e.g. Slurm. This has the advantage of utilizing the massive computational power available in high performance computing clusters to generate plots from large datasets. 
 
 The parallelization-specific parameters are under the header `[EngineConfig]`, which contains several options
 

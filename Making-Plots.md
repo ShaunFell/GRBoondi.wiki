@@ -21,3 +21,5 @@ Besides python and its packages, the only extra program you will need to install
 
 GRBoondi contains a plethora of test routines to verify the correctness of the software. One of these routines includes test functions for the Post-Processing modules, located in GRBoondi/Tests/PostProcessing_test. Executing the command `./runtests` executes the test suite and populates several output directories. For example, in the GRBoondi/Tests/PostProcessing_test/2d_plots directory, there are several 2D plots of the Lorentz norm of the Proca field, $A_{\mu}A^{\mu}$, around a Kerr black hole. This data was produced from the [ProcaKerrBH](https://github.com/ShaunFell/GRBoondi/tree/main/Examples/ProcaKerrBH) example. The Asquared0000.png file is shown below:
 ![image](https://github.com/user-attachments/assets/6aa14509-f85b-41b1-9cc1-c5fc928707b2)
+
+A movie generated from the post-processing routines is also created from the series of images in the 2d_plots/ directory.

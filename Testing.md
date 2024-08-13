@@ -9,4 +9,10 @@ GRBoondi contains a plethora of test suites to verify the correctness of its rou
 
 | Test Suite | How to run | What to expect |
 | ---------- | ---------- | -------------- |
-| BoostedBH  | execute `make all` in BoostedBH_test/ | Successful execution and "Fixed Background test ........ passed" printed to terminal |
+| BoostedBH  | execute `make all` in BoostedBH_test/ and execute the resulting executable | Successful execution and "Boosted BH test ........ passed" printed to terminal |
+| DefaultBackground | execute `make all` in DefaultBackground_test/ and execute the resulting executable | Successful execution and "Default Background test ........ passed" printed to terminal |
+| KerrdeSitter | execute `make all` in KerrdeSitter_test/ and execute the resulting executable | Successful execution and "Kerr-de Sitter test ........ passed" printed to terminal |
+| KerrSchild | execute `make all` in KerrSchild_test/ and execute the resulting executable | Successful execution and "KerrSchild test ........ passed" |
+| L2 | execute `make all` in L2_test/ and execute the resulting executable | Successful execution and "GRBoondi's RHS matches reference ..... PASS" printed to terminal |
+| PostProcessing | execute `./runtest` in PostProcessing_test/ | "Tests passed!" printed **twice** to terminal, since this tests performs two different checks |
+| SimpleDataReader | execute `make all` in SimpleDataReader_test/ and execute the resulting executable | "Data reader test ..... PASSED" and "Interpolation test ..... PASSED" printed to terminal |

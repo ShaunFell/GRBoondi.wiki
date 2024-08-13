@@ -26,6 +26,11 @@ A movie generated from the post-processing routines is also created from the ser
 
 https://github.com/user-attachments/assets/b5d13adf-1b7b-4689-b073-32fb8a4fc322
 
+The combined plot generated from the integral plotter (IntegralsPlot.py) is shown below:
+![combined](https://github.com/user-attachments/assets/d65c3e44-b86f-4e7c-b265-f9a9c54b0f67)
+
+
+
 
 
 

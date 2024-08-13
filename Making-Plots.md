@@ -80,29 +80,73 @@ A list of all the plot parameters and a brief explanation are listed here. They 
 ## 2D and 3D Plot Parameters
 - `Header`
     - `hdf5_path`
-        - 
+        - absolute or relative path to the directory containing the hdf5 files
     - `plot_header`
-        -
+        - prefix name of the files to be plotted, as named in the simulation parameter `chk_prefix` or `plot_prefix`, e.g. 'GeneralizedProcap_'
     - `verbosity`
-        -
+        - verbosity of the messages to be printed to terminal
     - `plot_type`
-        -
+        - type of plot to generate, e.g. '2d' or '3d'
 - `EngineConfig`
-
+    - `host`
+        - host name of the computer/cluster, e.g. 'localhost'
+    - `use_parallel`
+        - flag specifying whether VisIt should parallelize the plotting algorithms
+    - `number_processes`
+        - if `use_parallel=1`, specifies the number of MPI processes to spawn
+    - `number_nodes`
+        - if `use_parallel=1`, specifies the number of compute nodes to allocate
+    - `partition`
+        - if `use_parallel=1`, specifies the scheduling queue to execute the parallel job on. Check your clusters available scheduling queues for available names
+    - `job_cmd`
+        - if `use_parallel=1`, specifies the scheduler command to use. For example, if 'slurm' is the sheduler, this could be `srun`, `sbatch`, `mpirun`, etc. Check the available commands for your specific job scheduler for options
+    - `time_limit`
+        - if `use_parallel=1`, sets the time limit for the parallel job
+    - `job_name`
+        - if `use_parallel=1`, sets the name of the job
+    - `additional_sub_args`
+        - if `use_parallel=1`, sends additional arguments to the command specified by `job_cmd` during execution. For example, using 'slurm' and 'srun', this could be '--cpus-per-task=1'.
 
 - `VariableData`
-
+    - `plot_variables`
+        - a space-separated case-sensitive list of variable names to be plotted from the loaded hdf5 files.
+    - `set_plot_bounds_<i>`
+        - flag specifying the i-th variable listed in `plot_variables` should be clipped. For example, to bound the plot values of the 3rd plot variable, then set `set_plot_bounds_3 = 1`
+    - `plot_variables_range_<i>`
+        - a two-element space-separated list of the lower and upper bounds of the plot variable values, respectively. The bounds are only applied of `set_plot_bounds_<i> = 1`. For example, if `set_plot_bounds_3 = 1`, then this could be `plot_variables_range_3 = 0.001 1`.
 
 - `AnnotationConfig`
+    - `userInfoFlag`
+        - flag that determines if the VisIt user information should be printed on the plot
+    - `databaseInfoFlag`
+        - flag that determines if the database information should be printed on the plot
+    - `legendInfoFlag`
+        - flag that determines if the legend should be printed on the plot
+    - `timeInfoFlag`
+        - flag that determines if the time information of the plot should be printed on the plot
+    - `axesArrayVisible`
+        - 
 
 
-- `PlotConfig`
+    - `backgroundColor`
+        - background color of the plot image
+    - `foregroundColor`
+        - foreground color of the plot image
+
+
 
 
 - `Output`
 
 
 ### 3D Specific Parameters
+- `AnnotationConfig`
+    - `axes3Dvisible`
+        - flag that turns the axes on and off
+    - `bboxFlag`
+        - flag specifying whether the bounding box of the 3D plot should be visible
+    - `traidFlag`
+        - flag specifying whether a small triad axis should be visible in the bottom corner of the 3D plot to determine the directions of each axis
 
 - `PlotConfig`
 
@@ -111,6 +155,21 @@ A list of all the plot parameters and a brief explanation are listed here. They 
 
 
 ### 2D Specific Parameters
+- `AnnotationConfig`
+    - `axes2Dvisible`
+        - flag that turns the axes on and off
+- `PlotConfig`
+    - `xscaling`
+        - scaling of the x-axis. Can be either 'log' or 'linear'
+    - `yscaling`
+        - scaling of the y-axis. Can be either 'log' or 'linear'
+    - `colortable`
+        - name of the color scheme to use for the plot values
+    - `invertcolortable`
+        - flag specifying whether the values of the color scheme should be inverted
+    - `centering`
+        - Indicates how the plot variables values are attached to the mesh on which the variable is defined. Options: zonal, natural, nodal. See [this section](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/data_into_visit/SiloFormat.html#zone-centering-vs-node-centering) of the VisIt docs for a more detailed explanation. `nodal` centering interpolates values between the nodes of the mesh, producing a more 'smooth' image, while 'zonal' produces a single color value for each cell, producing a more 'blocky' image.
+
 
 - `SliceConfig`
 

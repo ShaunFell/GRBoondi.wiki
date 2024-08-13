@@ -163,9 +163,74 @@ A list of all the plot parameters and a brief explanation are listed here. They 
         - flag the determines if the plot legend should be printed on the plot
     - `opacityAttenuation`
         - on a scale from 0.0 to 1.0, determines the overall multiplier for the opacity. A value of 0.0 means the plot values will be invisible and a value of 1.0 means the opacity follows exactly the opacity function. For example, if $f(x,y,z)$ is the opacity function that determines the visibility of the plot values, then the opacity attenuation multiplies this function as $\text{opacityAttenuation} * f(x,y,z)$.
+    - `opacityMode`
+        - determines the type of opacity function to employ. Options: freeform, gaussian, colortable. Gaussian applies a generic gaussian function as the opacity function. colortable uses the chosen colortable as the opacity function. freeform allows the user to specify a function, specified by a 100-element array. The array spans the entire range of the plot variable values. For example, the 0-th element of the array corresponds to the opacity value for the smallest value of the plot variable. Similarly, the last element of the array corresponds to the opacity value for the largest value of the plot variable. Each element of the array then corresponds linearly to each value of the plot variables between the smallest and largest values.
+    - `ramp_min`
+        - if `opacityMode = freeform`, specifies the minimum value of the normalized plot values where the opacity begins to linearily increase. See [this section](https://github.com/ShaunFell/GRBoondi/wiki/Visualization#3d-plots) of the visualization section of the wiki 
+    - `ramp_min`
+        - if `opacityMode = freeform`, specifies the maximum value of the normalized plot values where the opacity reaches a maximum.
+    - `useColorVarMin`
+        - flag specifying if the color scheme should set a minimum value of the plot values that is used for coloring
+    - `colorVarMin`
+        - minimum value of the plot variable that should be used for the color scheme
+    - `useColorVarMax`
+        - flag specifying if the color scheme should set a maximum value of the plot values that is used for coloring
+    - `ColorVarMax`
+        - maximum value of the plot variable that should be used for the color scheme
+    - `useOpacityVarMin`
+        - flag specifying if the opacity function should set a minimum value of the plot values that is used for opacity 
+    - `opacityVarMin`
+        - minimum value of the plot variable that should be used for opacity
+    - `useOpacityVarMax`
+        - flag specifying if the opacity function should set a maximum value of the plot values that is used for opacity
+    - `opacityVarMax`
+        - maximum value of the plot variable that should be used for opacity
+    - `renderertype`
+        - type of 3d renderer to use. Options: default, raycasting, raycastingintegration, raycastinglivr, raycastingospray. See [this doc](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/using_visit/Plots/PlotTypes/VolumePlot.html#rendering-options) for additional details
+    - `sampling`
+        - type of sampling to perform. Options: rasterization, kernelbased, trilinear
+    - `samplesPerRay`
+        - if raycasting is chosen as the `renderertype`, this specifies how many samples are taken per ray
+
         
 
 - `ViewConfig`
+    - `viewNormal`
+        - space-separated list of 3 elements specifying the normal vector for the camera plane
+    - `focus`
+        ` space-separated list of 3 numbers specifying the 3D point where the camera should focus. Also functions as the origin of the `viewNormal` vector
+    - `viewUp`
+        - space-separated list of 3 numbers specifying the vector defining the direction of 'up'
+    - `viewAngle`
+        - the angle in degrees of the camera lense, analogous to choosing a wide/narrow angle lense
+    - `parallelScale`
+        - distance along the view axis to the focus point
+    - `nearPlane`
+        - distance along the view axis from the camera that is in focus. Sets the 'near' region
+    - `farPlane`
+        - distance along the view axis from the camera that is in focus. Sets the 'far' region
+    - `imageReductionFactor`
+        - factor by which the size of the image is reduced
+    - `imagePan`
+        - space-separated list of two values that determined the offset of the camera in the plane specified by the `viewNormal` vector
+    - `imageZoom`
+        - absolute zoom factor. Analogous to zooming in the camera
+    - `perspective`
+`        - flag specifying whether perspective should be activated. This tells visit to account for distance in generating the image. See [this doc](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/using_visit/VisualizationWindows/The_Popup_menu_and_the_Toolbar.html#changing-view-perspective) for more detail
+    - `eyeAngle`
+        - Sets the distance between the two 'eyes' of the camera observer. See [this doc](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/using_visit/MakingItPretty/View.html#setting-the-3d-view) for more detail.
+    - `centerOfRotationSet`
+        - space-separated list of 3 values the determine the point around which the plot is rotated
+    - `centerOfRotation`
+        - space-separated list of 3 values the determine the point around which the plot is rotated
+    - `axis3DScaleFlag`
+        - flag specifying if the 3D axes should be scaled
+    - `axis3DScales`
+        - space-separated list of 3 values that determine the overall scaling of each axis.
+    - `shear`
+        - space-separated list of 3 values that determine the shear of the volume plot
+    - `windowValid`
+        -
 
 
 ### 2D Specific Parameters

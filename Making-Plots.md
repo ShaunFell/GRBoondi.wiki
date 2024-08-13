@@ -37,6 +37,44 @@ https://github.com/user-attachments/assets/262559bf-4cab-4ef4-b763-e8c2c6e87132
 All the parameter files used in creating these plots are located in GRBoondi/Test/PostProcessing_test/ with self-explanatory filenames.
 
 
+# Plot Parameters: A Complete Guide
+A list of all the plot parameters and a brief explanation are listed here. They are broadly separated into two classes: The Integral parameters and the 2D/3D parameters. Since the 2D and 3D plot routines use visit, they share many of the same parameters.
+
+## Integral Plot Parameters
+- `Header`
+    - `data_path`
+        - absolute or relative path to the directory containing the integrals data
+    - `data_filename`
+        - Name of the integrals output file, e.g. 'Integrals.dat'
+    - `verbosity`
+        - verbosity flag specifying how much information should be printed to the terminal. Possible values: 0 and 1
+- `VariableData`
+    - `plot_variables`
+        - A space-separated list of all variables to be plotted. Must exist in the header lines of the integrals.dat file
+    - `one_plot`
+        - Flag specifying whether the plots of all the plot variables should be consolidated into a single image, e.g. the 'combined.png' image shown above.
+    - `linestyles`
+        - a space-separated list of various linestyles to use for each plot variable. Can either be empty or a list of characters whose length matches the length of `plot_variables`. The possible characters are elucidated [here](https://matplotlib.org/stable/gallery/lines_bars_and_markers/linestyles.html). 
+- `PlotConfig`
+    - `xscaling`
+        - The type of scaling for the x-axis. Can either be 'linear' or 'log'
+    - `yscaling`
+        - The type of scaling for the y-axis. Can either be 'linear' or 'log'
+    - `plotstyle`
+        - The overall style for the plot images. See [this url](https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html) for the possible choices.
+    - `set_xlim`
+        - Flag specifying whether the x-axis should be truncated or not.
+    - `xlim`
+        - A space-separated list of two values specifying the lower and upper bounds for the x-axis, respectively.
+    - `xlabel`
+        - The label to be printed below the x-axis
+- `Output`
+    - `fileform`
+        - The file format to be used when saving the image, e.g. '.png', '.svg', etc. 
+    - `dpi`
+        - The resolution of the images in dots-per-inch
+    - `output_plot_path`
+        - The absolute or relative path to the directory in which the plots will be saved. Directory must exist!
 
 
 

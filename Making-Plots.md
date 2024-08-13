@@ -23,3 +23,10 @@ GRBoondi contains a plethora of test routines to verify the correctness of the s
 ![image](https://github.com/user-attachments/assets/6aa14509-f85b-41b1-9cc1-c5fc928707b2)
 
 A movie generated from the post-processing routines is also created from the series of images in the 2d_plots/ directory.
+
+https://github.com/user-attachments/assets/b5d13adf-1b7b-4689-b073-32fb8a4fc322
+
+
+
+
+

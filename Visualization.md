@@ -34,7 +34,7 @@ The main source code for the 2D plotting routine is in GRBoondi/PostProcessing/2
 
 You can then execute the script using
 ```
-visit -nowin -cli -s PlotSliceRemix.py PlotParams.ini
+visit -nowin -cli -s VisitPlot.py PlotParams.ini
 ```
 
 You can even tell visit to use more processes by adding the `-np` option. For example, to use 32 processes, add `-np 32`
@@ -131,7 +131,43 @@ The parallelization-specific parameters are under the header `[EngineConfig]`, w
 
 ### Line Plots
 
-The third plotting routine featured in GRBoondi is a very simple lineout plotter called `IntegralsPlot.py`. It'll take the integral files output from GRBoondi and generate a line plot overtime. This is very useful for quickly visualizing the various integral over time, including flux integrals.
+The third plotting routine featured in GRBoondi is a very simple lineout plotter called `IntegralsPlot.py`. It'll take the integral files output from GRBoondi and generates a line plot over time. This is very useful for quickly visualizing the various integral over time, including flux integrals.
+
+There are only a handful of parameters for the line plotter. Besides the usual header parameters, there are also
+
+- `VariableData`
+    - `plot_variables`
+        - a space-separated list of variables to be plotted from the .dat
+    - `one_plot`
+        - flag telling the post-processor to combine all variable plots into a single figure
+    - `linestyles`
+        - a space-separated list of line styles to use for each plot variable
+- `PlotConfig`
+    - `xscaling`
+        - scaling of the x-axis ticks. Can be either 'linear' or 'log'
+    - `yscaling`
+        - scaling of the y-axis ticks. Can be either 'linear' or 'log'
+    - `plotstyle`
+        - overall style of the figure. For a list of possible styles, see https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html
+    - `set_xlim`
+        - Flag to specify the limits of the x-axis
+    - `xlim`
+        - if `set_xlim = 1`, this space-separated list specifies the lower and upper limit of the x-axis, respectively
+    - `xlabel`
+        - string specifying the label of the x-axis
+- `Output`
+    - `fileform`
+        - format of the image the plot is saved to, 'png', 'svg', 'pdf', etc.
+    - `dpi`
+        - resolution of the image in dots per inch
+    - `output_plot_path`
+        - absolute or relative path of the directory the image should be saved to
+
+You can then execute the script using
+```
+python IntegralsPlot IntegralsPlotParams.ini
+```
+
 
 You will need 
  * matplotlib >= 3.9.1

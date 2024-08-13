@@ -128,12 +128,24 @@ A list of all the plot parameters and a brief explanation are listed here. They 
         - background color of the plot image
     - `foregroundColor`
         - foreground color of the plot image
-
-
-
-
+- `PlotConfig`
+    - `plotscaling`
+        - determines the scaling of the plot variable values. Options: 'log' or 'linear'
 - `Output`
-
+    - `fileform`
+        - format of the file the images are saved to, e.g. '.png', '.svg', '.jpg., etc.
+    - `quality`
+        - Effects the overall quality of the image on a scale from 0 to 100 if the file format is a jpeg.
+    - `make_movie`
+        - flag the determines if a movie should be made from the series of images using ffmpeg
+    - `movie_framerate`
+        - if `make_movie=1`, determines the framerate in seconds of the generated movie
+    - `output_plot_path`
+        - absolute or relative directory path the plot images should be saved in
+    - `output_movie_path`
+        - absolute or relative directory path movies should be saved in
+    - `overwrite_plots`
+        - flag that determines if previously generated plots should be overwritten
 
 ### 3D Specific Parameters
 - `AnnotationConfig`
@@ -145,7 +157,13 @@ A list of all the plot parameters and a brief explanation are listed here. They 
         - flag specifying whether a small triad axis should be visible in the bottom corner of the 3D plot to determine the directions of each axis
 
 - `PlotConfig`
-
+    - `lightingFlag`
+        - flag that determines if lighting should be activated for the volume plots
+    - `legendFlag`
+        - flag the determines if the plot legend should be printed on the plot
+    - `opacityAttenuation`
+        - on a scale from 0.0 to 1.0, determines the overall multiplier for the opacity. A value of 0.0 means the plot values will be invisible and a value of 1.0 means the opacity follows exactly the opacity function. For example, if $f(x,y,z)$ is the opacity function that determines the visibility of the plot values, then the opacity attenuation multiplies this function as $\text{opacityAttenuation} * f(x,y,z)$.
+        
 
 - `ViewConfig`
 

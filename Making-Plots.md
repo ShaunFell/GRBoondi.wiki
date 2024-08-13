@@ -34,6 +34,9 @@ An example of a 3D movie is shown here:
 https://github.com/user-attachments/assets/262559bf-4cab-4ef4-b763-e8c2c6e87132
 
 
+All the parameter files used in creating these plots are located in GRBoondi/Test/PostProcessing_test/ with self-explanatory filenames.
+
+
 
 
 

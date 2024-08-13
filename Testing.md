@@ -3,3 +3,10 @@
 When running your simulations, you should always check your computations by performing convergence checks and other tests of your data. After all, numerical simulations are not **exact**, so how do you know your approximation is actually an approximation of the solution that you *want* and not an approximation of some other exact solution? 
 
 For these convergence checks, [Alcubierre's numerical relativity book](https://doi.org/10.1093/acprof:oso/9780199205677.001.0001) is highly recommended, specifically section 9.11. For an implementation of these checks, check out GRBoondi's test folders.
+
+# Testing GRBoondi
+GRBoondi contains a plethora of test suites to verify the correctness of its routines. We list here the various test suites, how to run them, and what to expect from a correctly functioning execution. All these tests live in GRBoondi/Tests.
+
+| Test Suite | How to run | What to expect |
+| ---------- | ---------- | -------------- |
+| BoostedBH  | execute `make all` in BoostedBH_test/ | Successful execution and "Fixed Background test ........ passed" printed to terminal |

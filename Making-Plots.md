@@ -229,9 +229,6 @@ A list of all the plot parameters and a brief explanation are listed here. They 
         - space-separated list of 3 values that determine the overall scaling of each axis.
     - `shear`
         - space-separated list of 3 values that determine the shear of the volume plot
-    - `windowValid`
-        -
-
 
 ### 2D Specific Parameters
 - `AnnotationConfig`
@@ -251,10 +248,34 @@ A list of all the plot parameters and a brief explanation are listed here. They 
 
 
 - `SliceConfig`
-
+    - `origintype`
+        - the type of origin to use for the slicing plane. Options: point, intercept, percent, zone, node
+    - `axistype`
+        - the type of axis to use for the slicing plane's normal. Options: XAxis, YAxis, ZAxis, Arbitrary, ThetaPhi
+    - `origin`
+        - the origin point of the slicing plane
+    - `normal_vec`
+        - the normal vector of the slicing plane
 
 - `MeshConfig`
+    - `activatemesh`
+        - flag specifying whether the mesh should be included in the plot image
+    - `meshopacity`
+        - opacity of the mesh, if `activatemesh=1`
+    - `meshcolor`
+        - RGBA color of the mesh lines
 
+- `ViewConfig`
+    - `viewportcoords`
+        - space-separated list of 4 numbers specifying the area of the visualization window in which the 2D plot is shown, in the format of "x0 x1 y0 y1", where the lower-left part of the visualization window is (0,0) and the upper-right corner is (1,1). Hence, the `viewportcoords` specify the normalized coordinates in this box where the plot is shown
+    - `plot_u_min`
+        - the minimum x-coordinate
+    - `plot_u_max`
+        - the maximum x-coordinate
+    - `plot_v_min`
+        - the minimum y-coordinate
+    - `plot_v_max`
+        - the maximum y-coordinate
 
 
 

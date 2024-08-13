@@ -8,11 +8,11 @@ For these convergence checks, [Alcubierre's numerical relativity book](https://d
 GRBoondi contains a plethora of test suites to verify the correctness of its routines. We list here the various test suites, how to run them, and what to expect from a correctly functioning execution. All these tests live in GRBoondi/Tests.
 
 | Test Suite | How to run | What to expect |
-| ---------- | ---------- | -------------- |
+| ---------- | ---------- | ---------------------- |
 | BoostedBH  | execute `make all` in BoostedBH_test/ and execute the resulting executable | Successful execution and "Boosted BH test ........ passed" printed to terminal |
 | DefaultBackground | execute `make all` in DefaultBackground_test/ and execute the resulting executable | Successful execution and "Default Background test ........ passed" printed to terminal |
 | KerrdeSitter | execute `make all` in KerrdeSitter_test/ and execute the resulting executable | Successful execution and "Kerr-de Sitter test ........ passed" printed to terminal |
 | KerrSchild | execute `make all` in KerrSchild_test/ and execute the resulting executable | Successful execution and "KerrSchild test ........ passed" |
 | L2 | execute `make all` in L2_test/ and execute the resulting executable | Successful execution and "GRBoondi's RHS matches reference ..... PASS" printed to terminal |
-| PostProcessing | execute `./runtest` in PostProcessing_test/ | "Tests passed!" printed **twice** to terminal, since this tests performs two different checks |
+| PostProcessing | execute `./runtest` in PostProcessing_test/ | "Tests passed!" printed **twice** to terminal, since this test performs two different checks |
 | SimpleDataReader | execute `make all` in SimpleDataReader_test/ and execute the resulting executable | "Data reader test ..... PASSED" and "Interpolation test ..... PASSED" printed to terminal |

@@ -29,6 +29,12 @@ https://github.com/user-attachments/assets/b5d13adf-1b7b-4689-b073-32fb8a4fc322
 The combined plot generated from the integral plotter (IntegralsPlot.py) is shown below:
 ![combined](https://github.com/user-attachments/assets/d65c3e44-b86f-4e7c-b265-f9a9c54b0f67)
 
+An example of a 3D movie is shown here:
+
+https://github.com/user-attachments/assets/262559bf-4cab-4ef4-b763-e8c2c6e87132
+
+
+
 
 
 

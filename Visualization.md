@@ -165,7 +165,7 @@ There are only a handful of parameters for the line plotter. Besides the usual h
 
 You can then execute the script using
 ```
-python IntegralsPlot IntegralsPlotParams.ini
+python IntegralsPlot.py IntegralsPlotParams.ini
 ```
 
 

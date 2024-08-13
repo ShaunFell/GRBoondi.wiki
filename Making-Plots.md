@@ -77,6 +77,45 @@ A list of all the plot parameters and a brief explanation are listed here. They 
         - The absolute or relative path to the directory in which the plots will be saved. Directory must exist!
 
 
+## 2D and 3D Plot Parameters
+- `Header`
+    - `hdf5_path`
+        - 
+    - `plot_header`
+        -
+    - `verbosity`
+        -
+    - `plot_type`
+        -
+- `EngineConfig`
+
+
+- `VariableData`
+
+
+- `AnnotationConfig`
+
+
+- `PlotConfig`
+
+
+- `Output`
+
+
+### 3D Specific Parameters
+
+- `PlotConfig`
+
+
+- `ViewConfig`
+
+
+### 2D Specific Parameters
+
+- `SliceConfig`
+
+
+- `MeshConfig`
 
 
 

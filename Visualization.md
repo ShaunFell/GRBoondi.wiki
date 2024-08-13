@@ -14,7 +14,7 @@ The main source code for both the 2D and 3D plotting routines is in GRBoondi/Pos
 
 ### 2D Slices
 
-For 2D plots, the most important parameters are:
+An example of the 2D plot parameters is in PostProcessing/2dPlotParams.ini. For 2D plots, the most important parameters are:
 
 - `hdf5_path`
     - This is the absolutely directory name where the hdf5 files are stored
@@ -49,7 +49,7 @@ The rest of the parameters are fairly self-explanatory. For example, the `userIn
 
 ### 3D Plots
 
-The main source code for the 3D plotting routine is in GRBoondi/PostProcessing/3DPlot.py and and example configuration file is 3DPlotParams.ini. 3D plotting can take a lot longer to set up properly than 2D plotting, since there's now many more variables that need to be set, for example camera position, camera angle, opacity, etc. We elucidate some of the important variables below. Many of the parameters carry over form the 2D plotting routine, so we only explain the new important ones. For an explanation of the terminology, see [this section](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/python_scripting/attributes.html#volume-volumeattributes) of the documentation for the VolumeAttributes.
+An example of the 3D parameters is in PostProcessing/3DPlotParams.ini. 3D plotting can take a lot longer to set up properly than 2D plotting, since there's now many more variables that need to be set, for example camera position, camera angle, opacity, etc. We elucidate some of the important variables below. Many of the parameters carry over from the 2D plotting routine, so we only explain the new important ones.
 
 - `opacityMode`
     - This sets the type of opacity scaling for the plot. 
@@ -175,8 +175,10 @@ You can then execute the script using
 python IntegralsPlot.py IntegralsPlotParams.ini
 ```
 
+This will create a pandas.DataFrame object from the `Integrals.dat` data and generate a time-series plot for each user-specified variable. If `one_plot` is set to `1`, then the plots are combined into a single shared-axis plot called `combined.<format>`, where `<format>` is the format of the image, e.g. '.png', '.svg', etc. The plots are stored in the path specified by `output_plot_path`.
 
-You will need 
+## Dependencies
+For generating line plots using your python3 version, you will need the following packages:
  * matplotlib >= 3.9.1
  * numpy >= 2.0.0
  * pandas >= 2.2.2

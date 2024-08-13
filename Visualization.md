@@ -10,9 +10,11 @@ Visit isn't a difficult piece of software to use, and due to its large versatili
 
 Currently, there exists three plotting routines for data visualization, the first two leveraging Visit's extensive function list and the last using Matplotlib
 
+The main source code for both the 2D and 3D plotting routines is in GRBoondi/PostProcessing/VisitPlot.py. The setup file `2DPlotParams.ini` contains the relevant configuration variables for the 2D plots and likewise 3DPlotParams.ini for the 3D plots. Most of the parameters are self-explanatory, however some require elucidation.
+
 ### 2D Slices
 
-The main source code for the 2D plotting routine is in GRBoondi/PostProcessing/2DPlot.py. The setup file `2DPlotParams.ini` contains the relevant configuration variables for the 2D plots. Most of the parameters are self-explanatory, however some require elucidation:
+For 2D plots, the most important parameters are:
 
 - `hdf5_path`
     - This is the absolutely directory name where the hdf5 files are stored
@@ -38,6 +40,11 @@ visit -nowin -cli -s VisitPlot.py PlotParams.ini
 ```
 
 You can even tell visit to use more processes by adding the `-np` option. For example, to use 32 processes, add `-np 32`
+
+The rest of the parameters are fairly self-explanatory. For example, the `userInfoFlag` specifies whether the VisIt user information should be printed on the plot image. The `colortable` parameter specifies what should the color scheme be for the plot. You're choices for this are
+
+![Screenshot_20240812_210956](https://github.com/user-attachments/assets/a8a396f4-8862-410c-8122-696c1172be9f)
+
 
 
 ### 3D Plots

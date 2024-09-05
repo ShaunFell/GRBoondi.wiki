@@ -41,7 +41,7 @@ Here are benchmark values from these four tests:
 | KerrdeSitter | 14.3488 |
 | KerrSchildNew | 15.5201 | 
 
-* These backgrounds are included by GRDzhadzha
+\* These backgrounds are included by GRDzhadzha
 
 ### Function Tests
 

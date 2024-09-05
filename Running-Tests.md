@@ -36,10 +36,12 @@ The four background tests will produce a number that determines the convergence 
 Here are benchmark values from these four tests:
 | Test | Convergence |
 | ---- | ----------- |
-| BoostedBH | 12.7084 |
+| BoostedBH* | 12.7084 |
 | DefaultBackground | 16 |
 | KerrdeSitter | 14.3488 |
-| KerrSchild | 15.5201 | 
+| KerrSchildNew | 15.5201 | 
+
+* These backgrounds are included by GRDzhadzha
 
 ### Function Tests
 

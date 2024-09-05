@@ -18,6 +18,7 @@ That's it! You now have a simulation executable ready to be run!
 
 
 ## Primary Dependencies
+| Dependency | URL Link | Required Environment Variable |
 | ----- | ------ | ------ |
 | Chombo | Available [here](https://github.com/GRTLCollaboration/Chombo) | export CHOMBO_HOME=/path/to/Chombo/lib | 
 | GRChombo | Available [here](https://github.com/GRTLCollaboration/GRChombo) | export GRCHOMBO_SOURCE=/path/to/GRChombo/Source |

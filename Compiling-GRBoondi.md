@@ -15,3 +15,10 @@ Go to `GRBoondi/Examples/ProcaKerrBH` and execute `make all`. This should compil
 If you subsequently change compiler options, then run `make realclean` then rerun `make all`. You can also parallelize the make operation with the `-j` flag.
 
 That's it! You now have a simulation executable ready to be run!
+
+
+## Primary Dependencies
+| ----- | ------ | ------ |
+| Chombo | Available [here](https://github.com/GRTLCollaboration/Chombo) | export CHOMBO_HOME=/path/to/Chombo/lib | 
+| GRChombo | Available [here](https://github.com/GRTLCollaboration/GRChombo) | export GRCHOMBO_SOURCE=/path/to/GRChombo/Source |
+| GRDzhadzha | Available [here](https://github.com/GRTLCollaboration/GRDzhadzha) | export GRDZHADZHA_SOURCE=/path/to/GRDzhadzha/Source |

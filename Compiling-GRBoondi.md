@@ -8,6 +8,8 @@ Export an environment variable named `CHOMBO_HOME` pointing to the Chombo/lib fo
 
 You will also need a fork of GRChombo. Clone the GRChombo repo and export an environment variable named "GRCHOMBO_SOURCE" that points to the GRChombo/source directory.
 
+Additionally, you will need a fork of GRDzhadzha, available (here)[https://github.com/GRTLCollaboration/GRDzhadzha]. Clone the repo, just as you did for GRChombo, as export an environment variable named "GRDZHADZHA_SOURCE" that points to the GRDzhadzha/Source directory.
+
 Go to `GRBoondi/Examples/ProcaKerrBH` and execute `make all`. This should compile without any errors. If you are getting errors, check out the [Compilation FAQs](https://github.com/GRTLCollaboration/GRChombo/wiki/Compilation-FAQ) in the GRChombo wiki that should help you. If these don't help, then feel free to contact me directly.
 
 If you subsequently change compiler options, then run `make realclean` then rerun `make all`. You can also parallelize the make operation with the `-j` flag.

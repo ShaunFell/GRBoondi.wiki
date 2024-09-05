@@ -19,7 +19,8 @@ That's it! You now have a simulation executable ready to be run!
 
 ## Primary Dependencies
 
-Here is a table of the primary dependencies of GRBoondi, where to get them, and what related environment variable to set
+Here is a table of the primary dependencies of GRBoondi, where to get them, and what related environment variable to set:
+
 | Dependency | URL Link | Required Environment Variable |
 | ----- | ------ | ------ |
 | Chombo | Available [here](https://github.com/GRTLCollaboration/Chombo) | export CHOMBO_HOME=/path/to/Chombo/lib | 

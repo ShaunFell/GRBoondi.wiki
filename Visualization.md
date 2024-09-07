@@ -10,7 +10,7 @@ Visit isn't a difficult piece of software to use, and due to its large versatili
 
 Currently, there exists three plotting routines for data visualization, the first two leveraging Visit's extensive function list and the last using Matplotlib
 
-The main source code for both the 2D and 3D plotting routines is in GRBoondi/PostProcessing/VisitPlot.py. The setup file `2DPlotParams.ini` contains the relevant configuration variables for the 2D plots and likewise 3DPlotParams.ini for the 3D plots. Most of the parameters are self-explanatory, however some require elucidation.
+The main source code for both the 2D and 3D plotting routines is in GRBoondi/PostProcessing/VisitPlot.py. The parameter file `2DPlotParams.ini` is user created and contains the relevant configuration variables for the 2D plots and likewise 3DPlotParams.ini for the 3D plots. Most of the parameters are self-explanatory, however some require elucidation.
 
 ### 2D Slices
 

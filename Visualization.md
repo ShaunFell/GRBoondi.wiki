@@ -174,6 +174,7 @@ You can then execute the script using
 ```
 python IntegralsPlot.py IntegralsPlotParams.ini
 ```
+where `IntegralsPlotParams.ini` is the user-created parameter file housing the above-listed parameters.
 
 This will create a pandas.DataFrame object from the `Integrals.dat` data and generate a time-series plot for each user-specified variable. If `one_plot` is set to `1`, then the plots are combined into a single shared-axis plot called `combined.<format>`, where `<format>` is the format of the image, e.g. '.png', '.svg', etc. The plots are stored in the path specified by `output_plot_path`.
 

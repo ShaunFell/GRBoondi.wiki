@@ -25,7 +25,7 @@ Here are some suggestions:
 
    - What if I don't want to simulate just Proca fields?
 
-   In this case, I would suggest you use another fixed background code. I highly recommend [GRDzhadzha](https://github.com/GRTLCollaboration/GRDzhadzha). GRBoondi uses a small portion of the GRDzhadzha code through its dependency, such as the [Matter Evolution](https://github.com/ShaunFell/GRBoondi/blob/main/Source/Matter/MatterEvolution.hpp) class. 
+   In this case, I would suggest you use another fixed background code. I highly recommend [GRDzhadzha](https://github.com/GRTLCollaboration/GRDzhadzha). GRBoondi uses a small portion of the GRDzhadzha code through its dependency, such as the [Matter Evolution](https://github.com/GRTLCollaboration/GRDzhadzha/blob/main/Source/Matter/MatterEvolution.hpp) class. 
 
 
 Please feel free to submit issues or contact me directly if you have further questions, but please do your best to search the wiki first.

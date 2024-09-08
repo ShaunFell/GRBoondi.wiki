@@ -14,7 +14,7 @@ Here are some suggestions:
 
   - Where do I begin?
 
- 
+  Check out the [[Getting Started|Getting Started]] page for instructions on how to begin your projects. 
 
 
 

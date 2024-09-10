@@ -33,4 +33,4 @@ GRBoondi relies heavily on the publicly available [GRChombo](https://github.com/
     - Integration of quantities across spherical surfaces. The user can specify which quantities they wish to integrate over a spherical surface and the radii of those surfaces as well, as specified in the parameter file. 
     - Additional diagnostic variables are easily added.
 
-- **Tailored Postprocessing tools** GRBoondi comes equipped with custom-built postprocessing scripts, leveraging Visit's python interface
+- **Tailored Postprocessing tools** GRBoondi comes equipped with a custom-built postprocessing package, leveraging Visit's python interface.

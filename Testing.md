@@ -17,4 +17,4 @@ GRBoondi contains a plethora of test suites to verify the correctness of its rou
 | PostProcessing | execute `./runtest` in PostProcessing_test/ | "Tests passed!" printed **twice** to terminal, since this test performs two different checks. You should also verify the plots and movies generated in the output directories match the examples in [Making Plots](https://github.com/ShaunFell/GRBoondi/wiki/Making-Plots)|
 | SimpleDataReader | execute `make all` in SimpleDataReader_test/ and execute the resulting executable | "Data reader test ..... PASSED" and "Interpolation test ..... PASSED" printed to terminal |
 
-<sub> * these tests are a part of the GRDzhadzha package, so their test routines are found in GRDzhadzha/Test </sub>
+<sub> * these tests are a part of the GRDzhadzha package, so their test routines are found in GRDzhadzha/Tests </sub>

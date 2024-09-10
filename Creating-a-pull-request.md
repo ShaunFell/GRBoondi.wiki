@@ -1,7 +1,7 @@
 Here describes the general procedures for creating a pull request in to GRBoondi. These provide general guidelines for adding your code to the repository and for making contributions.
 
 ## Testing
-Always create unit tests for your code. This allows others to verify your code works as it is intended to. For examples on creating your tests, you can look in to [GRBoondi's tests](https://github.com/ShaunFell/GRBoondi/tree/main/Tests). While tests don't guarantee your codes works perfectly, it at the very least increases confidence. Ideally, you will have published some papers that use your code so that the results can be verified.
+Always create unit tests for your code. This allows others to verify your code works as it is intended to. For examples on creating your tests, you can look in to [GRBoondi's tests](https://github.com/ShaunFell/GRBoondi/tree/main/Tests). While tests don't guarantee your code works perfectly, it at the very least increases confidence. Ideally, you will have published some papers that use your code so that the results can be verified.
 
 ## Make a new copy
 Development can be messy! We are very aware of this (Check out the commit history!). Due to this fact, you should always create a new branch and add your (nicely commented) contributions there. Make sure your repo is up-to-date with the main GRBoondi branch! If we are in contact and you open a pull request, make sure the pull request is to this repo rather than your own fork. 

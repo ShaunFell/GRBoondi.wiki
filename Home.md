@@ -1,4 +1,4 @@
-> [!note] Please Note!
+> [!NOTE] Please Note!
 > GRBoondi is currently undergoing JOSS review and so some features present in GRBoondi and described in this wiki are subject to change! This warning will disappear once the JOSS review is complete.
 
 

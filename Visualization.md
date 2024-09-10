@@ -8,14 +8,16 @@ Visit isn't a difficult piece of software to use, and due to its large versatili
 
 ## PostProcessing
 
-Currently, there exists three plotting routines for data visualization, the first two leveraging Visit's extensive function list and the last using Matplotlib
+Currently, there exists two plotting routines for data visualization, the first leveraging Visit's extensive function list and the last using Matplotlib.
 
-The main source code for both the 2D and 3D plotting routines is in GRBoondi/PostProcessing/VisitPlot.py. The parameter file `2DPlotParams.ini` is user created and contains the relevant configuration variables for the 2D plots and likewise 3DPlotParams.ini for the 3D plots. Most of the parameters are self-explanatory, however some require elucidation.
+The main source code for both the 2D and 3D plotting routines is in GRBoondi/PostProcessing/VisitPlot.py. The parameter file `2DPlotParams.ini` is user-created and contains the relevant configuration variables for the 2D plots and likewise 3DPlotParams.ini for the 3D plots. Most of the parameters are self-explanatory, however some require elucidation.
 
 ### 2D Slices
 
 An example of the 2D plot parameters is in PostProcessing/2dPlotParams.ini. For 2D plots, the most important parameters are:
 
+- `plot_type`
+    - This tells the plotting routine whether to create a 2D or a 3D plot image. For a specific choice, your parameter file should contain the relevant parameters for that plot type.
 - `hdf5_path`
     - This is the absolutely directory name where the hdf5 files are stored
 - `plot_header`

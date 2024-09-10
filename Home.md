@@ -1,9 +1,5 @@
-> [!NOTE]
-> GRBoondi is currently undergoing JOSS review and so some features present in GRBoondi and described in this wiki are subject to change! This warning will disappear once the JOSS review is complete.
-
-
 > [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
+> GRBoondi is currently undergoing JOSS review and so some features present in GRBoondi and described in this wiki are subject to change! This warning will disappear once the JOSS review is complete.
 
 ## Welcome to the GRBoondi Wiki pages!
 

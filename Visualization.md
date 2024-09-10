@@ -140,7 +140,7 @@ The parallelization-specific parameters are under the header `[EngineConfig]`, w
 
 ### Line Plots
 
-The third plotting routine featured in GRBoondi is a very simple lineout plotter called `IntegralsPlot.py`. It'll take the integral files output from GRBoondi and generates a line plot over time. This is very useful for quickly visualizing the various integral over time, including flux integrals.
+The second plotting routine featured in GRBoondi is a very simple lineout plotter called `IntegralsPlot.py`. It'll take the integral files output from GRBoondi and generates a line plot over time. This is very useful for quickly visualizing the various integral over time, including flux integrals.
 
 There are only a handful of parameters for the line plotter. Besides the usual header parameters, there are also
 

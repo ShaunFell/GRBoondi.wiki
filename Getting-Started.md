@@ -2,9 +2,11 @@ The first steps for running GRBoondi are ensuring that you're prepared with all 
 
 The first step is to download your own copy of Chombo from [[this repo|https://github.com/GRChombo/Chombo]] and set the make flags appropriately. Then set the CHOMBO_HOME environment variable that points to the Chombo/lib directory. See [[Compiling Chombo|Compiling Chombo]] for details.
 
-Second, you will need to fork a copy of the GRChombo repo and set the GRCHOMBO_SOURCE environment variable to point to GRChombo/Source. You will also need a fork of the GRBoondi repo. See [[Compiling GRBoondi|Compiling GRBoondi]] for details.
+Second, you will need to fork a copy of the GRChombo repo, available [here](https://github.com/GRTLCollaboration/GRChombo). Clone the repo to a directory of your choice and set the GRCHOMBO_SOURCE environment variable to point to GRChombo/Source. 
 
-Finally, you will also need a copy of GRDzhadzha, available [here](https://github.com/GRTLCollaboration/GRDzhadzha).
+Finally, you will also need a copy of GRDzhadzha, available [here](https://github.com/GRTLCollaboration/GRDzhadzha). Clone the repo to a directory of your choice and set the GRDZHADZHA_SOURCE environment variable to point to the GRDzhadzha/Source directory. 
+
+If you haven't already, you can go ahead and fork+clone the GRBoondi repo to a directory of your choice.
 
 You can verify everything works as intended by running `make test` in the GRBoondi base directory. If everything is setup properly, `make` should finish without errors and you can run the tests by executing `make run test`. You can also run each individual test by changing into the tests directory and executing the executable directly. For example, `cd`'ing into Tests/L2_test and running the executable as `./<executablename>`
 

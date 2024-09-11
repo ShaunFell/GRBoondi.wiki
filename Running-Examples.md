@@ -32,7 +32,7 @@ The `number_procs` tells you how many MPI processes are being used and `threads`
 
 More often than not, you will want to execute the simulation on a huge high performance computing cluster. You will need to know a lot about the specific cluster you have access to, such as the type of processor, the number of available cores, the number of available nodes, the memory limits, the time limits, etc. Then you need to create a batch script that setups the simulation for you, then submit the job into a queue using your clusters scheduler. 
 
-For example, the cluster used in running the simulations in the published paper for GRBoondi was the Baden-Wuerrtemberg HPC. The most powerful queue is the multiple_il queue, which allowes for the use of 5120 cpu cores across 80 compute nodes. The cluster uses the Slurm scheduler, so we need to create a slurm batch script in order to execute the simulations on the multiple_il queue. Here is a typical slurm batch script:
+For example, the cluster used in running the simulations in the published paper for GRBoondi was the Baden-Wuerttemberg HPC. The most powerful queue is the multiple_il queue, which allowes for the use of 5120 cpu cores across 80 compute nodes. The cluster uses the Slurm scheduler, so we need to create a slurm batch script in order to execute the simulations on the multiple_il queue. Here is a typical slurm batch script:
 
 <slurmscript>
 

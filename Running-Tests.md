@@ -2,7 +2,7 @@
 
 The test scripts should be executed before using GRBoondi to ensure the code executes as it is designed to. While in principle, you could execute these unit tests on your laptop, more than likely you will need a high performing computer, such as those at a supercomputing facility or high performance cluster (HPC).
 
-There are 6 unit test folders. Four of them test the correctness of the background classes, one tests GRBoondi's ability to incorporate modifications to the evolution equations, and one tests GRBoondi's method of reading data from files. The latter can easily be executed on a personal computer, but the five former ones require quite a bit of memory, typically over 11 GB's. If your personal computer has 16 GB's or more, you could probably execute these intense tests, but this has not been tested. These tests were all built and verified at an HPC facility.
+There are five unit test folders. Two of them test the correctness of the background classes, one tests GRBoondi's ability to incorporate modifications to the evolution equations, one tests GRBoondi's method of reading data from files, and the last one tests the post processing routines. The two background class tests require quite a bit of memory, typically over 11 GB's. If your personal computer has 16 GB's or more, you could probably execute these intense tests, but this has not been tested. These tests were all built and verified at an HPC facility.
 
 The following assumes the user has the ability to execute all tests.
 
@@ -31,22 +31,20 @@ If you wish to allocate more threads to the test, export the environment variabl
 
 ### Background Class Tests
 
-The four background tests will produce a number that determines the convergence of the class. This verifies the analytic expressions for the metric variable derivatives converge to the numerically computed ones. For a theoretical understanding of convergence testing, see section 9.11 of Alcubierre's numerical relativity [book](https://doi.org/10.1093/acprof:oso/9780199205677.001.0001). For fourth-order accurate stencils, the number should be close to around 16. 
+The two background tests will produce a number that determines the convergence of the class. This verifies the analytic expressions for the metric variable derivatives converge to the numerically computed ones. For a theoretical understanding of convergence testing, see section 9.11 of Alcubierre's numerical relativity [book](https://doi.org/10.1093/acprof:oso/9780199205677.001.0001). For fourth-order accurate stencils, the number should be close to around 16. 
 
 Here are benchmark values from these four tests:
 | Test | Convergence |
 | ---- | ----------- |
-| BoostedBH* | 12.7084 |
 | DefaultBackground | 16 |
 | KerrdeSitter | 14.3488 |
-| KerrSchildNew | 15.5201 | 
-
-<sub> \* These backgrounds are included by GRDzhadzha</sub>
 
 ### Function Tests
 
-The remaining two tests verify GRBoondi works as it is intended to. 
+The remaining three tests verify GRBoondi works as it is intended to. 
 
 `L2_test` verifies that GRBoondi incorporates the evolution equation modifications correctly. It does this by comparing the numerical values of the evolution equations computed using GRBoondi itself against evolution equations computed entirely within a single class. Executing this class should simply produce a `PASS` or `FAILED` flag.
 
 The `SimpleDataReader_test` verifies GRBoondi's ability to read in data and interpolate values over that data, using a simple linear interpolator. Executing this test should produce two `PASSED` flags. 
+
+Finally, the 'PostProcessing_test' verifies that the post-processing routines can produce plots and videos, and these outputs match the expected results. You can verify the outputs of this test by comparing the figures and movies produced with the ones in the 

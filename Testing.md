@@ -9,13 +9,9 @@ GRBoondi contains a plethora of test suites to verify the correctness of its rou
 
 | Test Suite | How to run | What to expect |
 | ---------- | ---------- | ---------------------- |
-| BoostedBH*  | execute `make all` in BoostedBH_test/ and execute the resulting executable | Successful execution and "Boosted BH test ........ passed" printed to terminal |
 | DefaultBackground | execute `make all` in DefaultBackground_test/ and execute the resulting executable | Successful execution and "Default Background test ........ passed" printed to terminal |
 | KerrdeSitter | execute `make all` in KerrdeSitter_test/ and execute the resulting executable | Successful execution and "Kerr-de Sitter test ........ passed" printed to terminal |
-| KerrSchild | execute `make all` in KerrSchild_test/ and execute the resulting executable | Successful execution and "KerrSchild test ........ passed" |
 | L2 | execute `make all` in L2_test/ and execute the resulting executable | Successful execution and "GRBoondi's RHS matches reference ..... PASS" printed to terminal |
 | PostProcessing | execute `./runtest` in PostProcessing_test/ | "Tests passed!" printed **twice** to terminal, since this test performs two different checks. You should also verify the plots and movies generated in the output directories match the examples in [Making Plots](https://github.com/ShaunFell/GRBoondi/wiki/Making-Plots)|
 | SimpleDataReader | execute `make all` in SimpleDataReader_test/ and execute the resulting executable | "Data reader test ..... PASSED" and "Interpolation test ..... PASSED" printed to terminal |
 | PostProcessing | execute `./runtests` in PostProcessing_test/ | Compare the resulting images and movies to the images and video on this wiki page |
-
-<sub> * these tests are a part of the GRDzhadzha package, so their test routines are found in GRDzhadzha/Tests </sub>

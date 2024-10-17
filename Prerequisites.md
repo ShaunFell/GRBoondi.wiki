@@ -1,4 +1,4 @@
-# Preqrequisites
+# Prerequisites
 GRBoondi, GRChombo, and Chombo require the following libraries/packages/software/etc.
 
  - [GNU Make](https://www.gnu.org/software/make/) `make`.  This should be installed on pretty much any Unix-like system

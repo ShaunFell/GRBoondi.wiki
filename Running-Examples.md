@@ -14,7 +14,7 @@ mpirun -n 4 ./Main_ProcaKerrBH3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.
 which will split the simulation across 4 MPI processes, parallelizing the evaluation of the boxes. 
 
 ### A note on OpenMP
-GRBoondi, much like GRChombo, has the ability to parallelize the internal evaluation of boxes, i.e. parallelize the cells that compose each box, using OpenMP. Its therefore important to tell the executable how many threads it is allowed to parallelize these loops. You can do this by export the following environment variable: `OMP_NUM_THREADS=N`. N is the number of threads/cores you alot to the internal execution of the boxes. If you dont export this environment variable, the executable will default to only 1 thread. 
+GRBoondi (as it's dependent on GRChombo) has the ability to parallelize the internal evaluation of boxes, i.e. parallelize the cells that compose each box, using OpenMP. Its therefore important to tell the executable how many threads it is allowed to parallelize these loops. You can do this by export the following environment variable: `OMP_NUM_THREADS=N`. N is the number of threads/cores you alot to the internal execution of the boxes. If you dont export this environment variable, the executable will default to only 1 thread. 
 
 Fortunatly, when you execute the simulation, information on the number of threads and number of MPI processes will be immediately printed to stdout, which will look something like:
 

@@ -47,4 +47,4 @@ The remaining three tests verify GRBoondi works as it is intended to.
 
 The `SimpleDataReader_test` verifies GRBoondi's ability to read in data and interpolate values over that data, using a simple linear interpolator. Executing this test should produce two `PASSED` flags. 
 
-Finally, the 'PostProcessing_test' verifies that the post-processing routines can produce plots and videos, and these outputs match the expected results. You can verify the outputs of this test by comparing the figures and movies produced with the ones in the [[Making plots|Making plots]] page.
+Finally, the `PostProcessing_test` verifies that the post-processing routines can produce plots and videos, and these outputs match the expected results. You can verify the outputs of this test by comparing the figures and movies produced with the ones in the [[Making plots|Making plots]] page.

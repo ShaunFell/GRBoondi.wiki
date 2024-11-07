@@ -1,6 +1,3 @@
-> [!WARNING]
-> GRBoondi is currently undergoing JOSS review and so some features present in GRBoondi and described in this wiki are subject to change! This warning will disappear once the JOSS review is complete.
-
 ## Welcome to the GRBoondi Wiki pages!
 
 The following set of documentation will aid in the familiarity of GRBoondi and will help you get started writing your own simulations!
